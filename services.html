@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<link href="https://googleapis.com" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Solutions & Applications | Borna-FS — Authorized Frisquet Distributor</title>
@@ -33,7 +33,6 @@
     pointer-events: none;
 }
 
-/* TEXTE GAUCHE (BORNA) */
 .hero-left {
     position: absolute;
     top: 48%;
@@ -43,7 +42,6 @@
     max-width: 360px;
 }
 
-/* TEXTE DROIT (FRISQUET) */
 .hero-right {
     position: absolute;
     top: 48%;
@@ -54,7 +52,6 @@
     text-align: left;
 }
 
-/* BADGE DISTRIBUTEUR AGRÉÉ */
 .partner-tag {
     display: inline-block;
     background: #C75A1D;
@@ -201,7 +198,7 @@
     margin-bottom: 12px;
 }
 
-/* ===== BOUTONS D'ACTION (FRISQUET & DEVIS) ===== */
+/* ===== BOUTONS D'ACTION ===== */
 .partner-actions {
     margin-top: 45px;
     display: flex;
@@ -267,40 +264,96 @@
     height: 100%;
 }
 
-/* ===== GALERIE RÉALISATIONS BORNA-FS ===== */
+/* ===== SLIDER / CARROUSEL RÉALISATIONS BORNA-FS ===== */
 .projects-section {
     padding: 75px 20px;
     background: #f8f9fa;
     text-align: center;
 }
 
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+.projects-carousel {
+    position: relative;
     max-width: 1200px;
     margin: 40px auto 0;
+    padding: 0 50px;
 }
 
-.gallery-item {
-    background: #ffffff;
-    padding: 10px;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+.carousel-viewport {
     overflow: hidden;
+    width: 100%;
+    border-radius: 12px;
 }
 
-.gallery-item img {
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.45s ease-in-out;
+}
+
+.carousel-slide {
+    flex: 0 0 calc((100% - 40px) / 3);
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-bottom: 3px solid #C75A1D;
+}
+
+.carousel-slide img {
     width: 100%;
-    height: 220px;
+    height: 260px;
     object-fit: cover;
     border-radius: 8px;
     display: block;
-    transition: 0.3s ease;
 }
 
-.gallery-item img:hover {
-    transform: scale(1.04);
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #0F5F4F;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: background 0.25s ease, transform 0.25s ease;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: #C75A1D;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-btn.prev { left: 0; }
+.carousel-btn.next { right: 0; }
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.carousel-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ccc;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.carousel-dot.active {
+    background: #0F5F4F;
+    transform: scale(1.2);
 }
 
 /* ===== MENTION LÉGALE FOOTER ===== */
@@ -331,10 +384,13 @@
         left: 38%;
         max-width: 280px;
     }
+    .carousel-slide {
+        flex: 0 0 calc((100% - 20px) / 2);
+    }
 }
 
 /* ============================================
-   FRISQUET BACKGROUND — MOBILE ADAPTATION
+   MOBILE ADAPTATION (<= 768px)
 ============================================ */
 @media screen and (max-width: 768px) {
 
@@ -431,166 +487,10 @@
         max-width: 320px;
         text-align: center;
     }
-}
-</style>
 
-</head>
+    .projects-carousel {
+        padding: 0 38px;
+    }
 
-<body>
-
-<header>
-    <img src="images/logo borna.png" alt="Borna-FS">
-    <p class="subtitle">Engineering • Energy Systems • Research &amp; Innovation</p>
-</header>
-
-<nav>
-    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-    <div class="menu-links" id="menu">
-        <a href="index.html">Home</a>
-        <a href="R&D.html">R&amp;D</a>
-        <a href="consulting.html">Consulting</a>
-        <a href="training.html">Training</a>
-        <a href="services.html">Solutions &amp; Applications</a>
-        <a href="contact.html">Contact</a>
-    </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero-services">
-
-    <!-- CONTENU GAUCHE (BORNA) -->
-    <div class="hero-left">
-        <h2>Borna-FS</h2>
-        <ul>
-            <li>Authorized Frisquet Distributor</li>
-            <li>Thermal Design &amp; Sizing</li>
-            <li>Installation &amp; Commissioning</li>
-        </ul>
-    </div>
-
-    <!-- CONTENU DROIT (FRISQUET) -->
-    <div class="hero-right">
-        <span class="partner-tag">Authorized Distributor</span>
-        <h2>Frisquet Systems</h2>
-        <p>Gas Boilers &amp; Heat Pumps</p>
-        <p class="hero-sub">Official distribution &amp; engineering integration</p>
-    </div>
-
-</section>
-
-<!-- PRODUITS FRISQUET -->
-<section class="products">
-
-    <h2 class="section-title">Frisquet Heating Systems — Authorized Distribution</h2>
-    <p class="section-intro">
-         As an <strong> authorized distributor of Frisquet, Borna-FS supplies genuine Frisquet heating equipment and provides independent thermal engineering, system sizing,
-        and installation tailored to residential and commercial projects.
-    </p>
-
-    <div class="products-grid">
-
-        <div class="product-card">
-            <span class="badge">Frisquet® • Authorized Distributor</span>
-            <h3>Gas Boilers</h3>
-            <p>
-               High-efficiency condensing and low-temperature gas boilers designed for optimal thermal comfort, domestic hot water production, and energy savings.
-            </p>
-            <div class="product-image">
-                <img src="images/boiler.jpg" alt="Frisquet Gas Boiler distributed by Borna-FS">
-            </div>
-        </div>
-
-        <div class="product-card">
-            <span class="badge">Frisquet® •</span>
-            <h3>Heat Pumps</h3>
-            <p>
-                High-performance air-to-water and hybrid heat pump solutions engineered for reliable heating, domestic hot water supply, and optimized energy consumption
-            </p>
-            <div class="product-image">
-                <img src="images/heatpump.jpg" alt="Frisquet Heat Pump ">
-            </div>
-        </div>
-
-    </div>
-
-    <div class="partner-actions">
-        <a href="contact.html" class="btn-primary-borna">Request a Technical Study / Quote</a>
-        <a href="https://www.frisquet.com" target="_blank" rel="noopener noreferrer" class="btn-frisquet-link">
-            Visit Official Frisquet Website ↗
-        </a>
-    </div>
-
-</section>
-
-<!-- EXPERTISE & IMPLEMENTATION -->
-<section class="expertise">
-
-    <h2 class="section-title">Engineering &amp; Implementation</h2>
-
-    <div class="cards-grid">
-
-        <div class="service-card border-green">
-            <h3>Thermal Engineering</h3>
-            <p>Accurate heat load calculation and system sizing.</p>
-        </div>
-
-        <div class="service-card border-blue">
-            <h3>Equipment Selection</h3>
-            <p>Choosing the right Frisquet system based on project needs.</p>
-        </div>
-
-        <div class="service-card border-orange">
-            <h3>Installation</h3>
-            <p>Professional installation and system integration.</p>
-        </div>
-
-        <div class="service-card border-purple">
-            <h3>After-Sales Service</h3>
-            <p>Maintenance, monitoring and long-term support.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- GALLERY RÉALISATIONS BORNA-FS -->
-<section class="projects-section">
-
-    <h2 class="section-title">Completed Projects by Borna-FS</h2>
-    <p class="section-intro">
-        Examples of thermal installations, sizing, and system integrations carried out by our engineering team.
-    </p>
-
-    <div class="gallery">
-        <div class="gallery-item">
-            <img src="images/project1.jpg" alt="Thermal installation project by Borna-FS 1">
-        </div>
-        <div class="gallery-item">
-            <img src="images/project2.jpg" alt="Thermal installation project by Borna-FS 2">
-        </div>
-        <div class="gallery-item">
-            <img src="images/project3.jpg" alt="Thermal installation project by Borna-FS 3">
-        </div>
-        <div class="gallery-item">
-            <img src="images/project4.jpg" alt="Thermal installation project by Borna-FS 4">
-        </div>
-    </div>
-
-</section>
-
-<footer>
-    <div>© 2025 Borna-FS — Engineering &amp; Energy Systems</div>
-    <p class="legal-note">
-        Borna-FS operates as an authorized distributor of Frisquet equipment and provides independent thermal engineering and installation services. 
-        Frisquet® and associated product names and visuals are registered trademarks of Frisquet S.A.
-    </p>
-</footer>
-
-<script>
-function toggleMenu() {
-    document.getElementById("menu").classList.toggle("active");
-}
-</script>
-
-</body>
-</html>
+    .carousel-slide {
+        flex: 0 0 100%;
