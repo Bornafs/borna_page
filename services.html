@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="css/style.css">
 
 <style>
-/* ===== HERO SECTION ===== */
 .hero-services {
     position: relative;
     width: 100%;
@@ -24,7 +23,6 @@
     color: white;
     overflow: hidden;
 }
-
 .hero-services::after {
     content: "";
     position: absolute;
@@ -32,7 +30,6 @@
     background: rgba(0, 0, 0, 0.28);
     pointer-events: none;
 }
-
 .hero-left {
     position: absolute;
     top: 48%;
@@ -41,7 +38,6 @@
     z-index: 2;
     max-width: 360px;
 }
-
 .hero-right {
     position: absolute;
     top: 48%;
@@ -51,7 +47,6 @@
     max-width: 380px;
     text-align: left;
 }
-
 .partner-tag {
     display: inline-block;
     background: #C75A1D;
@@ -63,37 +58,19 @@
     padding: 5px 14px;
     border-radius: 20px;
     margin-bottom: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
-
-.hero-left h2,
-.hero-right h2 {
+.hero-left h2, .hero-right h2 {
     font-size: clamp(22px, 2.2vw, 32px);
     font-weight: 600;
-    letter-spacing: 0.5px;
     margin: 0 0 12px;
     text-shadow: 0 2px 8px rgba(0,0,0,0.5);
 }
-
-.hero-left li,
-.hero-right p {
+.hero-left li, .hero-right p {
     font-size: clamp(14px, 1.2vw, 17px);
-    font-weight: 400;
     text-shadow: 0 1px 6px rgba(0,0,0,0.5);
 }
-
-.hero-left ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.hero-left li {
-    margin-bottom: 10px;
-    position: relative;
-    padding-left: 24px;
-}
-
+.hero-left ul { list-style: none; padding: 0; margin: 0; }
+.hero-left li { margin-bottom: 10px; position: relative; padding-left: 24px; }
 .hero-left li::before {
     content: "";
     position: absolute;
@@ -104,14 +81,6 @@
     background: #C75A1D;
     border-radius: 50%;
 }
-
-.hero-sub {
-    font-size: 14px;
-    opacity: 0.95;
-    margin-top: 6px;
-}
-
-/* ===== TITRES DE SECTIONS ===== */
 .section-title {
     text-align: center;
     font-family: 'Playfair Display', serif;
@@ -120,7 +89,6 @@
     color: #0F5F4F;
     margin: 0 0 15px;
 }
-
 .section-title::after {
     content: "";
     display: block;
@@ -130,7 +98,6 @@
     margin: 12px auto 0;
     border-radius: 10px;
 }
-
 .section-intro {
     max-width: 820px;
     margin: 18px auto 45px;
@@ -139,358 +106,268 @@
     line-height: 1.65;
     text-align: center;
 }
-
-/* ===== PRODUITS FRISQUET ===== */
-.products {
-    padding: 75px 20px;
-    background: #f8f9fa;
-    text-align: center;
-}
-
-.products-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    max-width: 1100px;
-    margin: auto;
-}
-
-.product-image {
-    height: 260px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 15px;
-}
-
-.product-image img {
-    max-height: 100%;
-    max-width: 100%;
-    object-fit: contain;
-}
-
-.product-card {
-    background: white;
-    padding: 30px 25px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    transition: 0.3s;
-    max-width: 500px;
-    width: 100%;
-    margin: auto;
-    border-top: 4px solid #0F5F4F;
-}
-
-.product-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 45px rgba(0,0,0,0.14);
-}
-
-.badge {
-    display: inline-block;
-    background: #0F5F4F;
-    color: white;
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.4px;
-    border-radius: 20px;
-    margin-bottom: 12px;
-}
-
-/* ===== BOUTONS D'ACTION ===== */
-.partner-actions {
-    margin-top: 45px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.btn-primary-borna {
-    display: inline-block;
-    background: #0F5F4F;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 15px;
-    padding: 13px 28px;
-    border-radius: 8px;
-    transition: 0.3s ease;
-    box-shadow: 0 6px 18px rgba(15, 95, 79, 0.25);
-}
-
-.btn-primary-borna:hover {
-    background: #0b473b;
-    transform: translateY(-2px);
-}
-
-.btn-frisquet-link {
-    display: inline-block;
-    background: #ffffff;
-    color: #C75A1D;
-    border: 2px solid #C75A1D;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 15px;
-    padding: 11px 26px;
-    border-radius: 8px;
-    transition: 0.3s ease;
-}
-
-.btn-frisquet-link:hover {
-    background: #C75A1D;
-    color: #ffffff;
-    transform: translateY(-2px);
-}
-
-/* ===== EXPERTISE & IMPLEMENTATION ===== */
-.expertise {
-    padding: 75px 20px;
-    background: #ffffff;
-    text-align: center;
-}
-
-.cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-    max-width: 1200px;
-    margin: 40px auto 0;
-}
-
-.service-card {
-    height: 100%;
-}
-
-/* ===== SLIDER / CARROUSEL RÉALISATIONS BORNA-FS ===== */
-.projects-section {
-    padding: 75px 20px;
-    background: #f8f9fa;
-    text-align: center;
-}
-
-.projects-carousel {
-    position: relative;
-    max-width: 1200px;
-    margin: 40px auto 0;
-    padding: 0 50px;
-}
-
-.carousel-viewport {
-    overflow: hidden;
-    width: 100%;
-    border-radius: 12px;
-}
-
-.carousel-track {
-    display: flex;
-    gap: 20px;
-    transition: transform 0.45s ease-in-out;
-}
-
-.carousel-slide {
-    flex: 0 0 calc((100% - 40px) / 3);
-    background: #ffffff;
-    padding: 12px;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    border-bottom: 3px solid #C75A1D;
-}
-
-.carousel-slide img {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-    border-radius: 8px;
-    display: block;
-}
-
-.carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 42px;
-    height: 42px;
-    border: none;
-    border-radius: 50%;
-    background: #0F5F4F;
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    transition: background 0.25s ease, transform 0.25s ease;
-    z-index: 10;
-}
-
-.carousel-btn:hover {
-    background: #C75A1D;
-    transform: translateY(-50%) scale(1.08);
-}
-
+.products { padding: 75px 20px; background: #f8f9fa; text-align: center; }
+.products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; margin: auto; }
+.product-image { height: 260px; display: flex; align-items: center; justify-content: center; margin-top: 15px; }
+.product-image img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.product-card { background: white; padding: 30px 25px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); max-width: 500px; width: 100%; margin: auto; border-top: 4px solid #0F5F4F; }
+.badge { display: inline-block; background: #0F5F4F; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 20px; margin-bottom: 12px; }
+.partner-actions { margin-top: 45px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.btn-primary-borna { background: #0F5F4F; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 13px 28px; border-radius: 8px; }
+.btn-frisquet-link { background: #fff; color: #C75A1D; border: 2px solid #C75A1D; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 26px; border-radius: 8px; }
+.expertise { padding: 75px 20px; background: #fff; text-align: center; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; max-width: 1200px; margin: 40px auto 0; }
+.projects-section { padding: 75px 20px; background: #f8f9fa; text-align: center; }
+.projects-carousel { position: relative; max-width: 1200px; margin: 40px auto 0; padding: 0 50px; }
+.carousel-viewport { overflow: hidden; width: 100%; border-radius: 12px; }
+.carousel-track { display: flex; gap: 20px; transition: transform 0.45s ease-in-out; }
+.carousel-slide { flex: 0 0 calc((100% - 40px) / 3); background: #fff; padding: 12px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-bottom: 3px solid #C75A1D; }
+.carousel-slide img { width: 100%; height: 260px; object-fit: cover; border-radius: 8px; display: block; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: none; border-radius: 50%; background: #0F5F4F; color: #fff; font-size: 20px; cursor: pointer; z-index: 10; }
 .carousel-btn.prev { left: 0; }
 .carousel-btn.next { right: 0; }
+.carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+.carousel-dot { width: 11px; height: 11px; border-radius: 50%; background: #ccc; border: none; cursor: pointer; }
+.carousel-dot.active { background: #0F5F4F; }
+.legal-note { max-width: 900px; margin: 10px auto 0; font-size: 12px; color: #666; padding: 0 20px; }
+@media (max-width: 1024px) { .carousel-slide { flex: 0 0 calc((100% - 20px) / 2); } }
+@media (max-width: 768px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .hero-services { height: auto !important; min-height: 0 !important; aspect-ratio: 1000 / 354; padding: 0; }
+    .hero-services .hero-left { top: 12%; left: 4%; width: 40%; transform: none; text-align: left; }
+    .hero-services .hero-right { top: 10%; right: 4%; left: auto; width: 42%; transform: none; text-align: right; }
+    .partner-tag { font-size: 7px; padding: 2px 6px; }
+    .hero-services h2 { font-size: clamp(11px, 3.2vw, 14px); }
+    .hero-services li, .hero-services p { font-size: clamp(8px, 2.4vw, 11px); }
+    .projects-carousel { padding: 0 38px; }
+    .carousel-slide { flex: 0 0 100%; }
+}
+</style>
+</head>
+    <body>
 
-.carousel-dots {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 22px;
+<header>
+    <img src="images/logo borna.png" alt="Borna-FS">
+    <p class="subtitle">Engineering • Energy Systems • Research &amp; Innovation</p>
+</header>
+
+<nav>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="menu-links" id="menu">
+        <a href="index.html">Home</a>
+        <a href="R&D.html">R&amp;D</a>
+        <a href="consulting.html">Consulting</a>
+        <a href="training.html">Training</a>
+        <a href="services.html">Solutions &amp; Applications</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<section class="hero-services">
+    <div class="hero-left">
+        <h2>Borna-FS</h2>
+        <ul>
+            <li>Authorized Frisquet Distributor</li>
+            <li>Thermal Design &amp; Sizing</li>
+            <li>Installation &amp; Commissioning</li>
+        </ul>
+    </div>
+
+    <div class="hero-right">
+        <span class="partner-tag">Authorized Distributor</span>
+        <h2>Frisquet Systems</h2>
+        <p>Gas Boilers &amp; Heat Pumps</p>
+        <p class="hero-sub">Official distribution &amp; engineering integration</p>
+    </div>
+</section>
+
+<section class="products">
+    <h2 class="section-title">Frisquet Heating Systems — Authorized Distribution</h2>
+    <p class="section-intro">
+        As an <strong>authorized distributor of Frisquet</strong>, Borna-FS supplies genuine Frisquet heating equipment and provides independent thermal engineering, system sizing,
+        and installation tailored to residential and commercial projects.
+    </p>
+
+    <div class="products-grid">
+        <div class="product-card">
+            <span class="badge">Frisquet® • Authorized Distributor</span>
+            <h3>Gas Boilers</h3>
+            <p>
+                High-efficiency condensing and low-temperature gas boilers designed for optimal thermal comfort, domestic hot water production, and energy savings.
+            </p>
+            <div class="product-image">
+                <img src="images/boiler.jpg" alt="Frisquet Gas Boiler distributed by Borna-FS">
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="badge">Frisquet®</span>
+            <h3>Heat Pumps</h3>
+            <p>
+                High-performance air-to-water and hybrid heat pump solutions engineered for reliable heating, domestic hot water supply, and optimized energy consumption.
+            </p>
+            <div class="product-image">
+                <img src="images/heatpump.jpg" alt="Frisquet Heat Pump">
+            </div>
+        </div>
+    </div>
+
+    <div class="partner-actions">
+        <a href="contact.html" class="btn-primary-borna">Request a Technical Study / Quote</a>
+        <a href="https://frisquet.com" target="_blank" rel="noopener noreferrer" class="btn-frisquet-link">
+            Visit Official Frisquet Website ↗
+        </a>
+    </div>
+</section>
+
+<section class="expertise">
+    <h2 class="section-title">Engineering &amp; Implementation</h2>
+
+    <div class="cards-grid">
+        <div class="service-card border-green">
+            <h3>Thermal Engineering</h3>
+            <p>Accurate heat load calculation and system sizing.</p>
+        </div>
+
+        <div class="service-card border-blue">
+            <h3>Equipment Selection</h3>
+            <p>Choosing the right Frisquet system based on project needs.</p>
+        </div>
+
+        <div class="service-card border-orange">
+            <h3>Installation</h3>
+            <p>Professional installation and system integration.</p>
+        </div>
+
+        <div class="service-card border-purple">
+            <h3>After-Sales Service</h3>
+            <p>Maintenance, monitoring and long-term support.</p>
+        </div>
+    </div>
+</section>
+
+<section class="projects-section">
+    <h2 class="section-title">Completed Projects by Borna-FS</h2>
+    <p class="section-intro">
+        Examples of thermal installations, sizing, and system integrations carried out by our engineering team.
+    </p>
+
+    <div class="projects-carousel" id="projectsCarousel">
+        <button class="carousel-btn prev" onclick="moveProjectSlide(-1)" aria-label="Previous">&#10094;</button>
+
+        <div class="carousel-viewport">
+            <div class="carousel-track" id="projectTrack">
+                <div class="carousel-slide"><img src="images/instal1.jpg" alt="Installation project 1"></div>
+                <div class="carousel-slide"><img src="images/instal2.jpg" alt="Installation project 2"></div>
+                <div class="carousel-slide"><img src="images/instal3.jpg" alt="Installation project 3"></div>
+                <div class="carousel-slide"><img src="images/instal4.jpg" alt="Installation project 4"></div>
+                <div class="carousel-slide"><img src="images/instal5.jpg" alt="Installation project 5"></div>
+                <div class="carousel-slide"><img src="images/instal6.jpg" alt="Installation project 6"></div>
+                <div class="carousel-slide"><img src="images/instal7.jpg" alt="Installation project 7"></div>
+            </div>
+        </div>
+
+        <button class="carousel-btn next" onclick="moveProjectSlide(1)" aria-label="Next">&#10095;</button>
+    </div>
+
+    <div class="carousel-dots" id="projectDots"></div>
+</section>
+
+<footer>
+    <div>© 2025 Borna-FS — Engineering &amp; Energy Systems</div>
+    <p class="legal-note">
+        Borna-FS operates as an authorized distributor of Frisquet equipment and provides independent thermal engineering and installation services.
+        Frisquet® and associated product names and visuals are registered trademarks of Frisquet S.A.
+    </p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
 }
 
-.carousel-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: #ccc;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    transition: background 0.25s ease, transform 0.25s ease;
-}
+(function () {
+    const track = document.getElementById("projectTrack");
+    const dotsContainer = document.getElementById("projectDots");
+    const carousel = document.getElementById("projectsCarousel");
+    if (!track || !dotsContainer) return;
 
-.carousel-dot.active {
-    background: #0F5F4F;
-    transform: scale(1.2);
-}
+    const slides = track.querySelectorAll(".carousel-slide");
+    let currentIndex = 0;
+    let autoTimer;
 
-/* ===== MENTION LÉGALE FOOTER ===== */
-.legal-note {
-    max-width: 900px;
-    margin: 10px auto 0;
-    font-size: 12px;
-    color: #666;
-    line-height: 1.5;
-    padding: 0 20px;
-}
-
-/* ===== GRAND ÉCRAN DESKTOP (>= 1501px) ===== */
-@media (min-width: 1501px) {
-    .hero-services {
-        max-height: none;
-        aspect-ratio: 1000 / 354;
-    }
-}
-
-/* ===== TABLET & LAPTOP (769px - 1024px) ===== */
-@media (min-width: 769px) and (max-width: 1024px) {
-    .hero-left {
-        left: 5%;
-        max-width: 280px;
-    }
-    .hero-right {
-        left: 38%;
-        max-width: 280px;
-    }
-    .carousel-slide {
-        flex: 0 0 calc((100% - 20px) / 2);
-    }
-}
-
-/* ============================================
-   MOBILE ADAPTATION (<= 768px)
-============================================ */
-@media screen and (max-width: 768px) {
-
-    .products-grid {
-        grid-template-columns: 1fr;
+    function getVisibleCount() {
+        if (window.innerWidth <= 768) return 1;
+        if (window.innerWidth <= 1024) return 2;
+        return 3;
     }
 
-    .hero-services {
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        aspect-ratio: 1000 / 354;
-        padding: 0;
-        background-size: 100% 100% !important;
-        background-position: center center !important;
-        background-repeat: no-repeat;
+    function getMaxIndex() {
+        return Math.max(0, slides.length - getVisibleCount());
     }
 
-    .hero-services::after {
-        background: rgba(0, 0, 0, 0.32);
+    function renderDots() {
+        dotsContainer.innerHTML = "";
+        const maxIdx = getMaxIndex();
+        for (let i = 0; i <= maxIdx; i++) {
+            const dot = document.createElement("button");
+            dot.className = "carousel-dot" + (i === currentIndex ? " active" : "");
+            dot.setAttribute("aria-label", "Slide " + (i + 1));
+            dot.onclick = function () {
+                currentIndex = i;
+                updateCarousel();
+                resetAutoPlay();
+            };
+            dotsContainer.appendChild(dot);
+        }
     }
 
-    .hero-services .hero-left {
-        position: absolute;
-        top: 12%;
-        left: 4%;
-        width: 40%;
-        max-width: 40%;
-        transform: none;
-        text-align: left;
+    function updateCarousel() {
+        const maxIdx = getMaxIndex();
+        if (currentIndex > maxIdx) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = maxIdx;
+
+        const slideWidth = slides[0].getBoundingClientRect().width;
+        const gap = 20;
+        track.style.transform = "translateX(-" + (currentIndex * (slideWidth + gap)) + "px)";
+
+        const dots = dotsContainer.querySelectorAll(".carousel-dot");
+        dots.forEach(function (d, idx) {
+            d.classList.toggle("active", idx === currentIndex);
+        });
     }
 
-    .hero-services .hero-right {
-        position: absolute;
-        top: 10%;
-        right: 4%;
-        left: auto;
-        bottom: auto;
-        width: 42%;
-        max-width: 42%;
-        transform: none;
-        text-align: right;
+    window.moveProjectSlide = function (step) {
+        currentIndex += step;
+        updateCarousel();
+        resetAutoPlay();
+    };
+
+    function startAutoPlay() {
+        autoTimer = setInterval(function () {
+            currentIndex++;
+            updateCarousel();
+        }, 4000);
     }
 
-    .partner-tag {
-        font-size: 7px;
-        padding: 2px 6px;
-        margin-bottom: 3px;
+    function resetAutoPlay() {
+        clearInterval(autoTimer);
+        startAutoPlay();
     }
 
-    .hero-services .hero-left h2,
-    .hero-services .hero-right h2 {
-        font-size: clamp(11px, 3.2vw, 14px);
-        line-height: 1.2;
-        margin: 0 0 4px;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-    }
+    carousel.addEventListener("mouseenter", function () { clearInterval(autoTimer); });
+    carousel.addEventListener("mouseleave", startAutoPlay);
+    window.addEventListener("resize", function () {
+        renderDots();
+        updateCarousel();
+    });
 
-    .hero-services .hero-left li,
-    .hero-services .hero-right p {
-        font-size: clamp(8px, 2.4vw, 11px);
-        line-height: 1.25;
-        margin-bottom: 3px;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-    }
+    renderDots();
+    updateCarousel();
+    startAutoPlay();
+})();
+</script>
 
-    .hero-services .hero-left ul {
-        margin: 0;
-        padding: 0;
-    }
+</body>
+</html>
 
-    .hero-services .hero-left li {
-        padding-left: 12px;
-    }
-
-    .hero-services .hero-left li::before {
-        width: 5px;
-        height: 5px;
-        top: 4px;
-    }
-
-    .hero-services .hero-sub {
-        font-size: clamp(7px, 2.2vw, 10px);
-    }
-
-    .partner-actions {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .btn-primary-borna,
-    .btn-frisquet-link {
-        width: 90%;
-        max-width: 320px;
-        text-align: center;
-    }
-
-    .projects-carousel {
-        padding: 0 38px;
-    }
-
-    .carousel-slide {
-        flex: 0 0 100%;
