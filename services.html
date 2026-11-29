@@ -272,7 +272,6 @@
 
 <body>
 
-<!-- EN-TÊTE & NAVIGATION -->
 <header>
     <img src="images/logo borna.png" alt="Borna-FS">
     <p class="subtitle">Engineering • Energy Systems • Research &amp; Innovation</p>
@@ -290,7 +289,6 @@
     </div>
 </nav>
 
-<!-- BANNIÈRE PRINCIPALE -->
 <section class="hero-services">
     <div class="hero-left">
         <h2>Borna-FS</h2>
@@ -302,3 +300,212 @@
     </div>
 
     <div class="hero-right">
+        <span class="partner-tag">Authorized Distributor</span>
+        <h2>Frisquet Systems</h2>
+        <p>Gas Boilers &amp; Heat Pumps</p>
+        <p class="hero-sub">Official distribution &amp; engineering integration</p>
+    </div>
+</section>
+
+<section class="products">
+    <h2 class="section-title">Frisquet Heating Systems — Authorized Distribution</h2>
+    <p class="section-intro">
+        As an <strong>authorized distributor of Frisquet</strong>, Borna-FS supplies genuine Frisquet heating equipment and provides independent thermal engineering, system sizing,
+        and installation tailored to residential and commercial projects.
+    </p>
+
+    <div class="products-grid">
+        <div class="product-card">
+            <span class="badge">Frisquet® • Authorized Distributor</span>
+            <h3>Gas Boilers</h3>
+            <p>
+                High-efficiency condensing and low-temperature gas boilers designed for optimal thermal comfort, domestic hot water production, and energy savings.
+            </p>
+            <div class="product-image">
+                <img src="images/boiler.jpg" alt="Frisquet Gas Boiler distributed by Borna-FS">
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="badge">Frisquet®</span>
+            <h3>Heat Pumps</h3>
+            <p>
+                High-performance air-to-water and hybrid heat pump solutions engineered for reliable heating, domestic hot water supply, and optimized energy consumption.
+            </p>
+            <div class="product-image">
+                <img src="images/heatpump.jpg" alt="Frisquet Heat Pump">
+            </div>
+        </div>
+    </div>
+
+    <div class="partner-actions">
+        <a href="contact.html" class="btn-primary-borna">Request a Technical Study / Quote</a>
+        <a href="https://frisquet.com" target="_blank" rel="noopener noreferrer" class="btn-frisquet-link">
+            Visit Official Frisquet Website ↗
+        </a>
+    </div>
+</section>
+
+<section class="expertise">
+    <h2 class="section-title">Engineering &amp; Implementation</h2>
+
+    <div class="cards-grid">
+        <div class="service-card border-green">
+            <h3>Thermal Engineering</h3>
+            <p>Accurate heat load calculation and system sizing.</p>
+        </div>
+
+        <div class="service-card border-blue">
+            <h3>Equipment Selection</h3>
+            <p>Choosing the right Frisquet system based on project needs.</p>
+        </div>
+
+        <div class="service-card border-orange">
+            <h3>Installation</h3>
+            <p>Professional installation and system integration.</p>
+        </div>
+
+        <div class="service-card border-purple">
+            <h3>After-Sales Service</h3>
+            <p>Maintenance, monitoring and long-term support.</p>
+        </div>
+    </div>
+</section>
+
+<section class="projects-section">
+    <h2 class="section-title">Completed Projects by Borna-FS</h2>
+    <p class="section-intro">
+        Examples of thermal installations, sizing, and system integrations carried out by our engineering team (click any photo to enlarge).
+    </p>
+
+    <div class="projects-carousel" id="projectsCarousel">
+        <button class="carousel-btn prev" onclick="moveProjectSlide(-1)" aria-label="Previous">&#10094;</button>
+
+        <div class="carousel-viewport">
+            <div class="carousel-track" id="projectTrack">
+                <div class="carousel-slide" onclick="openLightbox('images/instal1.jpg')"><img src="images/instal1.jpg" alt="Installation project 1"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal2.jpg')"><img src="images/instal2.jpg" alt="Installation project 2"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal3.jpg')"><img src="images/instal3.jpg" alt="Installation project 3"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal4.jpg')"><img src="images/instal4.jpg" alt="Installation project 4"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal5.jpg')"><img src="images/instal5.jpg" alt="Installation project 5"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal6.jpg')"><img src="images/instal6.jpg" alt="Installation project 6"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal7.jpg')"><img src="images/instal7.jpg" alt="Installation project 7"></div>
+            </div>
+        </div>
+
+        <button class="carousel-btn next" onclick="moveProjectSlide(1)" aria-label="Next">&#10095;</button>
+    </div>
+
+    <div class="carousel-dots" id="projectDots"></div>
+</section>
+
+<div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="Enlarged installation view">
+</div>
+
+<footer>
+    <div>© 2025 Borna-FS — Engineering &amp; Energy Systems</div>
+    <p class="legal-note">
+        Borna-FS operates as an authorized distributor of Frisquet equipment and provides independent thermal engineering and installation services.
+        Frisquet® and associated product names and visuals are registered trademarks of Frisquet S.A.
+    </p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+
+function openLightbox(src) {
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightboxModal").classList.add("open");
+}
+
+function closeLightbox() {
+    document.getElementById("lightboxModal").classList.remove("open");
+}
+
+(function () {
+    const track = document.getElementById("projectTrack");
+    const dotsContainer = document.getElementById("projectDots");
+    const carousel = document.getElementById("projectsCarousel");
+    if (!track || !dotsContainer) return;
+
+    const slides = track.querySelectorAll(".carousel-slide");
+    let currentIndex = 0;
+    let autoTimer;
+
+    function getVisibleCount() {
+        if (window.innerWidth <= 768) return 1;
+        if (window.innerWidth <= 1024) return 2;
+        return 4;
+    }
+
+    function getMaxIndex() {
+        return Math.max(0, slides.length - getVisibleCount());
+    }
+
+    function renderDots() {
+        dotsContainer.innerHTML = "";
+        const maxIdx = getMaxIndex();
+        for (let i = 0; i <= maxIdx; i++) {
+            const dot = document.createElement("button");
+            dot.className = "carousel-dot" + (i === currentIndex ? " active" : "");
+            dot.setAttribute("aria-label", "Slide " + (i + 1));
+            dot.onclick = function () {
+                currentIndex = i;
+                updateCarousel();
+                resetAutoPlay();
+            };
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    function updateCarousel() {
+        const maxIdx = getMaxIndex();
+        if (currentIndex > maxIdx) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = maxIdx;
+
+        const slideWidth = slides[0].getBoundingClientRect().width;
+        const gap = 20;
+        track.style.transform = "translateX(-" + (currentIndex * (slideWidth + gap)) + "px)";
+
+        const dots = dotsContainer.querySelectorAll(".carousel-dot");
+        dots.forEach(function (d, idx) {
+            d.classList.toggle("active", idx === currentIndex);
+        });
+    }
+
+    window.moveProjectSlide = function (step) {
+        currentIndex += step;
+        updateCarousel();
+        resetAutoPlay();
+    };
+
+    function startAutoPlay() {
+        autoTimer = setInterval(function () {
+            currentIndex++;
+            updateCarousel();
+        }, 4000);
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoTimer);
+        startAutoPlay();
+    }
+
+    carousel.addEventListener("mouseenter", function () { clearInterval(autoTimer); });
+    carousel.addEventListener("mouseleave", startAutoPlay);
+    window.addEventListener("resize", function () {
+        renderDots();
+        updateCarousel();
+    });
+
+    renderDots();
+    updateCarousel();
+    startAutoPlay();
+})();
+</script>
+
+</body>
