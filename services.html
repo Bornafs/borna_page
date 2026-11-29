@@ -182,28 +182,27 @@
 .carousel-viewport { overflow: hidden; width: 100%; border-radius: 12px; }
 .carousel-track {
     display: flex;
-    gap: 20px; /* Espace régulier entre les 4 cartes */
-    transition: transform 0.45s ease-in-out;
-}
+    align-items: center; /* Centre verticalement les photos si l'une est légèrement plus haute */
+    gap: 20px;
+    transition: transform 0.45s ease-in-out;}
 .carousel-slide {
-    /* 4 images visibles côte à côte sur ordinateur (3 espaces de 20px = 60px) */
-    flex: 0 0 calc((100% - 60px) / 4);
+    flex: 0 0 calc((100% - 40px) / 3); /* 3 photos par ligne sur PC (mets / 4 si tu préfères 4) */
     background: #ffffff;
-    padding: 6px;
+    padding: 8px;
     border-radius: 12px;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
     border-bottom: 3px solid #C75A1D;
     box-sizing: border-box;
-    cursor: pointer; /* Indique que l'image est cliquable pour agrandir */
-    transition: transform 0.3s ease;
+    cursor: pointer;
 }
 .carousel-slide:hover {
     transform: translateY(-4px);
 }
 .carousel-slide img {
     width: 100%;
-    height: 310px;       /* Hauteur uniforme des photos (augmente à 350px si souhaité) */
-    object-fit: cover;   /* Remplit 100% du cadre : élimine les bandes blanches ! */
+    height: auto;       /* 🔧 Garde la hauteur naturelle de la photo : 100% visible, 0% coupé ! */
+    max-height: 450px;  /* Évite qu'une photo très verticale ne devienne trop haute */
+    object-fit: contain;
     border-radius: 8px;
     display: block;
 }
