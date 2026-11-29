@@ -182,15 +182,15 @@
 .carousel-viewport { overflow: hidden; width: 100%; border-radius: 12px; }
 .carousel-track {
     display: flex;
-    align-items: center; /* Centre verticalement les photos si l'une est légèrement plus haute */
-    gap: 20px;
+    align-items: stretch; /* Centre verticalement les photos si l'une est légèrement plus haute */
+    gap: 5px;
     transition: transform 0.45s ease-in-out;}
 .carousel-slide {
-    flex: 0 0 calc((100% - 40px) / 3); /* 3 photos par ligne sur PC (mets / 4 si tu préfères 4) */
+    flex: 0 0 calc((100% - 30px) /4); /* 3 photos par ligne sur PC (mets / 4 si tu préfères 4) */
     background: #ffffff;
-    padding: 8px;
-    border-radius: 12px;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    padding: 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
     border-bottom: 3px solid #C75A1D;
     box-sizing: border-box;
     cursor: pointer;
