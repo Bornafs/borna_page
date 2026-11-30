@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- POLICES GOOGLE FONTS -->
+<!-- POLICES GOOGLE FONTS (Montserrat, Playfair Display, Poppins) -->
 <link href="https://googleapis.com" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -84,18 +84,7 @@
     border-radius: 50%;
 }
 
-/* ===== 2. SCHÉMA CHAÎNE DE VALEUR BORNA-FS (SVG INTERMÉDIAIRE) ===== */
-.value-chain-section {
-    padding: 45px 15px 25px;
-    background: #ffffff;
-    text-align: center;
-}
-.value-chain-box {
-    max-width: 1120px;
-    margin: 0 auto;
-}
-
-/* ===== 3. TITRES & TEXTES DE SECTIONS ===== */
+/* ===== 2. TITRES & TEXTES DE SECTIONS ===== */
 .section-title {
     text-align: center;
     font-family: 'Playfair Display', serif;
@@ -122,9 +111,11 @@
     text-align: center;
 }
 
-/* ===== 4. CARTES PRODUITS (TES RÉGLAGES PERSONNALISÉS) ===== */
+/* ===== 3. CARTES PRODUITS (TES RÉGLAGES PERSONNALISÉS CONSERVÉS) ===== */
 .products { padding: 75px 20px; background: #f8f9fa; text-align: center; }
 .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; margin: auto; }
+
+/* Cadre blanc des produits */
 .product-card {
     background: white;
     padding: 15px 20px;
@@ -135,6 +126,7 @@
     margin: auto;
     border-top: 4px solid #0F5F4F;
 }
+/* Titre et paragraphe remontés au-dessus de la chaudière */
 .product-card h3 {
     margin: 4px 0 6px;
     font-size: 20px;
@@ -145,6 +137,7 @@
     line-height: 1.40;
     margin: 0 0 6px;
 }
+/* Conteneur image produit (400px de haut) */
 .product-image {
     height: 400px;
     display: flex;
@@ -153,6 +146,7 @@
     margin-top: 5px;
     overflow: hidden;
 }
+/* Zoom et position verticale de la chaudière / PAC */
 .product-image img {
     width: 100%;
     height: 100%;
@@ -161,40 +155,38 @@
 }
 .badge { display: inline-block; background: #0F5F4F; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 20px; margin-bottom: 12px; }
 
-/* ===== 5. BOUTONS D'ACTION ===== */
+/* ===== 4. BOUTONS D'ACTION (DEVIS & SITE FRISQUET) ===== */
 .partner-actions { margin-top: 45px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
 .btn-primary-borna { background: #0F5F4F; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 13px 28px; border-radius: 8px; transition: 0.3s; }
 .btn-primary-borna:hover { background: #0b473b; transform: translateY(-2px); }
 .btn-frisquet-link { background: #fff; color: #C75A1D; border: 2px solid #C75A1D; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 26px; border-radius: 8px; transition: 0.3s; }
 .btn-frisquet-link:hover { background: #C75A1D; color: #fff; transform: translateY(-2px); }
 
-/* ===== 6. EXPERTISE & IMPLEMENTATION ===== */
+/* ===== 5. EXPERTISE & IMPLEMENTATION ===== */
 .expertise { padding: 75px 20px; background: #fff; text-align: center; }
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; max-width: 1200px; margin: 40px auto 0; }
 
-/* ===== 7. SLIDER DES 7 INSTALLATIONS (4 PAR LIGNE, GAP 5PX) ===== */
+/* ===== 6. SLIDER DES 7 INSTALLATIONS (SANS BANDES BLANCHES, PLEINE LARGEUR) ===== */
 .projects-section {
-    padding: 60px 10px;
+    padding: 60px 10px; /* Marges réduites pour utiliser toute la largeur de l'écran */
     background: #f8f9fa;
     text-align: center;
 }
 .projects-carousel {
     position: relative;
-    max-width: 100%;
+    max-width: 100%; /* Prend 100% de la largeur disponible */
     width: 100%;
-    padding: 0 48px;
+    padding: 0 48px; /* Espace réservé pour les flèches gauche et droite */
     box-sizing: border-box;
 }
 .carousel-viewport { overflow: hidden; width: 100%; border-radius: 12px; }
 .carousel-track {
     display: flex;
-    align-items: center;
-    gap: 5px; /* Espace fin de 5px entre les images */
-    transition: transform 0.45s ease-in-out;
-}
+    align-items: stretch; /* Centre verticalement les photos si l'une est légèrement plus haute */
+    gap: 5px;
+    transition: transform 0.45s ease-in-out;}
 .carousel-slide {
-    /* 4 images côte à côte (3 espaces x 5px = 15px) */
-    flex: 0 0 calc((100% - 15px) / 4);
+    flex: 0 0 calc((100% - 30px) /4); /* 3 photos par ligne sur PC (mets / 4 si tu préfères 4) */
     background: #ffffff;
     padding: 0;
     border-radius: 10px;
@@ -202,14 +194,16 @@
     border-bottom: 3px solid #C75A1D;
     box-sizing: border-box;
     cursor: pointer;
-    overflow: hidden;
 }
-.carousel-slide:hover { transform: translateY(-4px); }
+.carousel-slide:hover {
+    transform: translateY(-4px);
+}
 .carousel-slide img {
     width: 100%;
-    height: auto;
-    max-height: 450px;
+    height: auto;       /* 🔧 Garde la hauteur naturelle de la photo : 100% visible, 0% coupé ! */
+    max-height: 450px;  /* Évite qu'une photo très verticale ne devienne trop haute */
     object-fit: contain;
+    border-radius: 8px;
     display: block;
 }
 .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: none; border-radius: 50%; background: #0F5F4F; color: #fff; font-size: 20px; cursor: pointer; z-index: 10; transition: 0.25s; }
@@ -220,7 +214,7 @@
 .carousel-dot { width: 11px; height: 11px; border-radius: 50%; background: #ccc; border: none; cursor: pointer; }
 .carousel-dot.active { background: #0F5F4F; transform: scale(1.2); }
 
-/* ===== 8. ZOOM PLEIN ÉCRAN AU CLIC (LIGHTBOX) ===== */
+/* ===== 7. FENÊTRE ZOOM PLEIN ÉCRAN AU CLIC (LIGHTBOX) ===== */
 .lightbox-modal {
     display: none;
     position: fixed;
@@ -236,7 +230,7 @@
     max-width: 92vw;
     max-height: 88vh;
     border-radius: 10px;
-    object-fit: contain;
+    object-fit: contain; /* Affiche la photo complète sans rien couper au clic */
 }
 .lightbox-close {
     position: absolute;
@@ -250,13 +244,15 @@
     border: none;
 }
 
-/* ===== 9. MENTION LÉGALE & ADAPTATION ÉCRANS ===== */
+/* ===== 8. MENTION LÉGALE & ADAPTATION TABLETTE / MOBILE ===== */
 .legal-note { max-width: 900px; margin: 10px auto 0; font-size: 12px; color: #666; padding: 0 20px; }
 
+/* Tablette : 2 images côte à côte */
 @media (max-width: 1024px) {
-    .carousel-slide { flex: 0 0 calc((100% - 5px) / 2); }
+    .carousel-slide { flex: 0 0 calc((100% - 20px) / 2); }
 }
 
+/* Mobile : 1 image pleine largeur */
 @media screen and (max-width: 768px) {
     .products-grid { grid-template-columns: 1fr; }
     .hero-services { height: auto !important; min-height: 0 !important; aspect-ratio: 1000 / 354; padding: 0; }
@@ -272,3 +268,243 @@
 }
 </style>
 </head>
+
+<body>
+
+<header>
+    <img src="images/logo borna.png" alt="Borna-FS">
+    <p class="subtitle">Engineering • Energy Systems • Research &amp; Innovation</p>
+</header>
+
+<nav>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="menu-links" id="menu">
+        <a href="index.html">Home</a>
+        <a href="R&D.html">R&amp;D</a>
+        <a href="consulting.html">Consulting</a>
+        <a href="training.html">Training</a>
+        <a href="services.html">Solutions &amp; Applications</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<section class="hero-services">
+    <div class="hero-left">
+        <h2>Borna-FS</h2>
+        <ul>
+            <li>Authorized Frisquet Distributor</li>
+            <li>Thermal Design &amp; Sizing</li>
+            <li>Installation &amp; Commissioning</li>
+        </ul>
+    </div>
+
+    <div class="hero-right">
+        <span class="partner-tag">Authorized Distributor</span>
+        <h2>Frisquet Systems</h2>
+        <p>Gas Boilers &amp; Heat Pumps</p>
+        <p class="hero-sub">Official distribution &amp; engineering integration</p>
+    </div>
+</section>
+
+<section class="products">
+    <h2 class="section-title">Frisquet Heating Systems — Authorized Distribution</h2>
+    <p class="section-intro">
+        As an <strong>authorized distributor of Frisquet</strong>, Borna-FS supplies genuine Frisquet heating equipment and provides independent thermal engineering, system sizing,
+        and installation tailored to residential and commercial projects.
+    </p>
+
+    <div class="products-grid">
+        <div class="product-card">
+            <span class="badge">Frisquet® • Authorized Distributor</span>
+            <h3>Gas Boilers</h3>
+            <p>
+                High-efficiency condensing and low-temperature gas boilers designed for optimal thermal comfort, domestic hot water production, and energy savings.
+            </p>
+            <div class="product-image">
+                <img src="images/boiler.jpg" alt="Frisquet Gas Boiler distributed by Borna-FS">
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="badge">Frisquet®</span>
+            <h3>Heat Pumps</h3>
+            <p>
+                High-performance air-to-water and hybrid heat pump solutions engineered for reliable heating, domestic hot water supply, and optimized energy consumption.
+            </p>
+            <div class="product-image">
+                <img src="images/heatpump.jpg" alt="Frisquet Heat Pump">
+            </div>
+        </div>
+    </div>
+
+    <div class="partner-actions">
+        <a href="contact.html" class="btn-primary-borna">Request a Technical Study / Quote</a>
+        <a href="https://frisquet.com" target="_blank" rel="noopener noreferrer" class="btn-frisquet-link">
+            Visit Official Frisquet Website ↗
+        </a>
+    </div>
+</section>
+
+<section class="expertise">
+    <h2 class="section-title">Engineering &amp; Implementation</h2>
+
+    <div class="cards-grid">
+        <div class="service-card border-green">
+            <h3>Thermal Engineering</h3>
+            <p>Accurate heat load calculation and system sizing.</p>
+        </div>
+
+        <div class="service-card border-blue">
+            <h3>Equipment Selection</h3>
+            <p>Choosing the right Frisquet system based on project needs.</p>
+        </div>
+
+        <div class="service-card border-orange">
+            <h3>Installation</h3>
+            <p>Professional installation and system integration.</p>
+        </div>
+
+        <div class="service-card border-purple">
+            <h3>After-Sales Service</h3>
+            <p>Maintenance, monitoring and long-term support.</p>
+        </div>
+    </div>
+</section>
+
+<section class="projects-section">
+    <h2 class="section-title">Completed Projects by Borna-FS</h2>
+    <p class="section-intro">
+        Examples of thermal installations, sizing, and system integrations carried out by our engineering team (click any photo to enlarge).
+    </p>
+
+    <div class="projects-carousel" id="projectsCarousel">
+        <button class="carousel-btn prev" onclick="moveProjectSlide(-1)" aria-label="Previous">&#10094;</button>
+
+        <div class="carousel-viewport">
+            <div class="carousel-track" id="projectTrack">
+                <div class="carousel-slide" onclick="openLightbox('images/instal1.jpg')"><img src="images/instal1.jpg" alt="Installation project 1"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal2.jpg')"><img src="images/instal2.jpg" alt="Installation project 2"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal3.jpg')"><img src="images/instal3.jpg" alt="Installation project 3"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal4.jpg')"><img src="images/instal4.jpg" alt="Installation project 4"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal5.jpg')"><img src="images/instal5.jpg" alt="Installation project 5"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal6.jpg')"><img src="images/instal6.jpg" alt="Installation project 6"></div>
+                <div class="carousel-slide" onclick="openLightbox('images/instal7.jpg')"><img src="images/instal7.jpg" alt="Installation project 7"></div>
+            </div>
+        </div>
+
+        <button class="carousel-btn next" onclick="moveProjectSlide(1)" aria-label="Next">&#10095;</button>
+    </div>
+
+    <div class="carousel-dots" id="projectDots"></div>
+</section>
+
+<div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="Enlarged installation view">
+</div>
+
+<footer>
+    <div>© 2025 Borna-FS — Engineering &amp; Energy Systems</div>
+    <p class="legal-note">
+        Borna-FS operates as an authorized distributor of Frisquet equipment and provides independent thermal engineering and installation services.
+        Frisquet® and associated product names and visuals are registered trademarks of Frisquet S.A.
+    </p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+
+function openLightbox(src) {
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightboxModal").classList.add("open");
+}
+
+function closeLightbox() {
+    document.getElementById("lightboxModal").classList.remove("open");
+}
+
+(function () {
+    const track = document.getElementById("projectTrack");
+    const dotsContainer = document.getElementById("projectDots");
+    const carousel = document.getElementById("projectsCarousel");
+    if (!track || !dotsContainer) return;
+
+    const slides = track.querySelectorAll(".carousel-slide");
+    let currentIndex = 0;
+    let autoTimer;
+
+    function getVisibleCount() {
+        if (window.innerWidth <= 768) return 1;
+        if (window.innerWidth <= 1024) return 2;
+        return 4;
+    }
+
+    function getMaxIndex() {
+        return Math.max(0, slides.length - getVisibleCount());
+    }
+
+    function renderDots() {
+        dotsContainer.innerHTML = "";
+        const maxIdx = getMaxIndex();
+        for (let i = 0; i <= maxIdx; i++) {
+            const dot = document.createElement("button");
+            dot.className = "carousel-dot" + (i === currentIndex ? " active" : "");
+            dot.setAttribute("aria-label", "Slide " + (i + 1));
+            dot.onclick = function () {
+                currentIndex = i;
+                updateCarousel();
+                resetAutoPlay();
+            };
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    function updateCarousel() {
+        const maxIdx = getMaxIndex();
+        if (currentIndex > maxIdx) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = maxIdx;
+
+        const slideWidth = slides[0].getBoundingClientRect().width;
+        const gap = 20;
+        track.style.transform = "translateX(-" + (currentIndex * (slideWidth + gap)) + "px)";
+
+        const dots = dotsContainer.querySelectorAll(".carousel-dot");
+        dots.forEach(function (d, idx) {
+            d.classList.toggle("active", idx === currentIndex);
+        });
+    }
+
+    window.moveProjectSlide = function (step) {
+        currentIndex += step;
+        updateCarousel();
+        resetAutoPlay();
+    };
+
+    function startAutoPlay() {
+        autoTimer = setInterval(function () {
+            currentIndex++;
+            updateCarousel();
+        }, 4000);
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoTimer);
+        startAutoPlay();
+    }
+
+    carousel.addEventListener("mouseenter", function () { clearInterval(autoTimer); });
+    carousel.addEventListener("mouseleave", startAutoPlay);
+    window.addEventListener("resize", function () {
+        renderDots();
+        updateCarousel();
+    });
+
+    renderDots();
+    updateCarousel();
+    startAutoPlay();
+})();
+</script>
+
+</body>
