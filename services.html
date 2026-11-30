@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- POLICES GOOGLE FONTS (Montserrat, Playfair Display, Poppins) -->
+<!-- POLICES GOOGLE FONTS -->
 <link href="https://googleapis.com" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -84,7 +84,18 @@
     border-radius: 50%;
 }
 
-/* ===== 2. TITRES & TEXTES DE SECTIONS ===== */
+/* ===== 2. SCHÉMA CHAÎNE DE VALEUR BORNA-FS (SVG INTERMÉDIAIRE) ===== */
+.value-chain-section {
+    padding: 45px 15px 25px;
+    background: #ffffff;
+    text-align: center;
+}
+.value-chain-box {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+/* ===== 3. TITRES & TEXTES DE SECTIONS ===== */
 .section-title {
     text-align: center;
     font-family: 'Playfair Display', serif;
@@ -111,11 +122,9 @@
     text-align: center;
 }
 
-/* ===== 3. CARTES PRODUITS (TES RÉGLAGES PERSONNALISÉS CONSERVÉS) ===== */
+/* ===== 4. CARTES PRODUITS (TES RÉGLAGES PERSONNALISÉS) ===== */
 .products { padding: 75px 20px; background: #f8f9fa; text-align: center; }
 .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; margin: auto; }
-
-/* Cadre blanc des produits */
 .product-card {
     background: white;
     padding: 15px 20px;
@@ -126,7 +135,6 @@
     margin: auto;
     border-top: 4px solid #0F5F4F;
 }
-/* Titre et paragraphe remontés au-dessus de la chaudière */
 .product-card h3 {
     margin: 4px 0 6px;
     font-size: 20px;
@@ -137,7 +145,6 @@
     line-height: 1.40;
     margin: 0 0 6px;
 }
-/* Conteneur image produit (400px de haut) */
 .product-image {
     height: 400px;
     display: flex;
@@ -146,7 +153,6 @@
     margin-top: 5px;
     overflow: hidden;
 }
-/* Zoom et position verticale de la chaudière / PAC */
 .product-image img {
     width: 100%;
     height: 100%;
@@ -155,38 +161,40 @@
 }
 .badge { display: inline-block; background: #0F5F4F; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 20px; margin-bottom: 12px; }
 
-/* ===== 4. BOUTONS D'ACTION (DEVIS & SITE FRISQUET) ===== */
+/* ===== 5. BOUTONS D'ACTION ===== */
 .partner-actions { margin-top: 45px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
 .btn-primary-borna { background: #0F5F4F; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 13px 28px; border-radius: 8px; transition: 0.3s; }
 .btn-primary-borna:hover { background: #0b473b; transform: translateY(-2px); }
 .btn-frisquet-link { background: #fff; color: #C75A1D; border: 2px solid #C75A1D; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 26px; border-radius: 8px; transition: 0.3s; }
 .btn-frisquet-link:hover { background: #C75A1D; color: #fff; transform: translateY(-2px); }
 
-/* ===== 5. EXPERTISE & IMPLEMENTATION ===== */
+/* ===== 6. EXPERTISE & IMPLEMENTATION ===== */
 .expertise { padding: 75px 20px; background: #fff; text-align: center; }
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; max-width: 1200px; margin: 40px auto 0; }
 
-/* ===== 6. SLIDER DES 7 INSTALLATIONS (SANS BANDES BLANCHES, PLEINE LARGEUR) ===== */
+/* ===== 7. SLIDER DES 7 INSTALLATIONS (4 PAR LIGNE, GAP 5PX) ===== */
 .projects-section {
-    padding: 60px 10px; /* Marges réduites pour utiliser toute la largeur de l'écran */
+    padding: 60px 10px;
     background: #f8f9fa;
     text-align: center;
 }
 .projects-carousel {
     position: relative;
-    max-width: 100%; /* Prend 100% de la largeur disponible */
+    max-width: 100%;
     width: 100%;
-    padding: 0 48px; /* Espace réservé pour les flèches gauche et droite */
+    padding: 0 48px;
     box-sizing: border-box;
 }
 .carousel-viewport { overflow: hidden; width: 100%; border-radius: 12px; }
 .carousel-track {
     display: flex;
-    align-items: stretch; /* Centre verticalement les photos si l'une est légèrement plus haute */
-    gap: 5px;
-    transition: transform 0.45s ease-in-out;}
+    align-items: center;
+    gap: 5px; /* Espace fin de 5px entre les images */
+    transition: transform 0.45s ease-in-out;
+}
 .carousel-slide {
-    flex: 0 0 calc((100% - 30px) /4); /* 3 photos par ligne sur PC (mets / 4 si tu préfères 4) */
+    /* 4 images côte à côte (3 espaces x 5px = 15px) */
+    flex: 0 0 calc((100% - 15px) / 4);
     background: #ffffff;
     padding: 0;
     border-radius: 10px;
@@ -194,16 +202,14 @@
     border-bottom: 3px solid #C75A1D;
     box-sizing: border-box;
     cursor: pointer;
+    overflow: hidden;
 }
-.carousel-slide:hover {
-    transform: translateY(-4px);
-}
+.carousel-slide:hover { transform: translateY(-4px); }
 .carousel-slide img {
     width: 100%;
-    height: auto;       /* 🔧 Garde la hauteur naturelle de la photo : 100% visible, 0% coupé ! */
-    max-height: 450px;  /* Évite qu'une photo très verticale ne devienne trop haute */
+    height: auto;
+    max-height: 450px;
     object-fit: contain;
-    border-radius: 8px;
     display: block;
 }
 .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: none; border-radius: 50%; background: #0F5F4F; color: #fff; font-size: 20px; cursor: pointer; z-index: 10; transition: 0.25s; }
@@ -214,7 +220,7 @@
 .carousel-dot { width: 11px; height: 11px; border-radius: 50%; background: #ccc; border: none; cursor: pointer; }
 .carousel-dot.active { background: #0F5F4F; transform: scale(1.2); }
 
-/* ===== 7. FENÊTRE ZOOM PLEIN ÉCRAN AU CLIC (LIGHTBOX) ===== */
+/* ===== 8. ZOOM PLEIN ÉCRAN AU CLIC (LIGHTBOX) ===== */
 .lightbox-modal {
     display: none;
     position: fixed;
@@ -230,7 +236,7 @@
     max-width: 92vw;
     max-height: 88vh;
     border-radius: 10px;
-    object-fit: contain; /* Affiche la photo complète sans rien couper au clic */
+    object-fit: contain;
 }
 .lightbox-close {
     position: absolute;
@@ -244,15 +250,13 @@
     border: none;
 }
 
-/* ===== 8. MENTION LÉGALE & ADAPTATION TABLETTE / MOBILE ===== */
+/* ===== 9. MENTION LÉGALE & ADAPTATION ÉCRANS ===== */
 .legal-note { max-width: 900px; margin: 10px auto 0; font-size: 12px; color: #666; padding: 0 20px; }
 
-/* Tablette : 2 images côte à côte */
 @media (max-width: 1024px) {
-    .carousel-slide { flex: 0 0 calc((100% - 20px) / 2); }
+    .carousel-slide { flex: 0 0 calc((100% - 5px) / 2); }
 }
 
-/* Mobile : 1 image pleine largeur */
 @media screen and (max-width: 768px) {
     .products-grid { grid-template-columns: 1fr; }
     .hero-services { height: auto !important; min-height: 0 !important; aspect-ratio: 1000 / 354; padding: 0; }
@@ -269,7 +273,8 @@
 </style>
 </head>
 
-<body>
+
+    <body>
 
 <header>
     <img src="images/logo borna.png" alt="Borna-FS">
@@ -288,6 +293,7 @@
     </div>
 </nav>
 
+<!-- BANNIÈRE PRINCIPALE -->
 <section class="hero-services">
     <div class="hero-left">
         <h2>Borna-FS</h2>
@@ -306,6 +312,111 @@
     </div>
 </section>
 
+<!-- SCHÉMA VISUEL : FABRICANT <-> CHAÎNE <-> BORNA-FS (4 ACTIVITÉS) <-> CHAÎNE <-> CLIENTS -->
+<section class="value-chain-section">
+    <div class="value-chain-box">
+        <svg xmlns="http://w3.org" viewBox="0 0 1100 340" width="100%" height="auto">
+          <defs>
+            <linearGradient id="hubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0F5F4F" stop-opacity="0.96"/>
+              <stop offset="100%" stop-color="#093d33" stop-opacity="0.99"/>
+            </linearGradient>
+          </defs>
+
+          <!-- ÉTAPE 1 : FABRICANT (GAUCHE) -->
+          <rect x="10" y="105" width="150" height="130" rx="14" fill="#f4f6f6" stroke="#0F5F4F" stroke-width="2.5"/>
+          <text x="85" y="155" text-anchor="middle" fill="#0F5F4F" font-family="Montserrat, sans-serif" font-size="14" font-weight="700">MANUFACTURER</text>
+          <text x="85" y="177" text-anchor="middle" fill="#C75A1D" font-family="Montserrat, sans-serif" font-size="13" font-weight="700">Frisquet Systems</text>
+          <text x="85" y="198" text-anchor="middle" fill="#555" font-family="Poppins, sans-serif" font-size="11">Production &amp; Supply</text>
+
+          <!-- LIAISON GAUCHE : FLÈCHE DOUBLE SENS + CHAÎNE -->
+          <g stroke="#C75A1D" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="168" y1="170" x2="282" y2="170"/>
+            <polyline points="182,158 166,170 182,182"/>
+            <polyline points="268,158 284,170 268,182"/>
+            <rect x="195" y="159" width="34" height="22" rx="11" fill="#0F5F4F" stroke="#ffffff" stroke-width="2.5"/>
+            <rect x="220" y="159" width="34" height="22" rx="11" fill="#0F5F4F" stroke="#C75A1D" stroke-width="2.5"/>
+          </g>
+
+          <!-- CADRE CENTRAL : BORNA-FS (4 ACTIVITÉS) -->
+          <rect x="290" y="25" width="520" height="290" rx="18" fill="url(#hubGrad)" stroke="#C75A1D" stroke-width="3.5"/>
+
+          <!-- Icône Bureau Central Borna-FS -->
+          <g transform="translate(525, 40)">
+            <rect x="8" y="10" width="34" height="32" rx="3" fill="#C75A1D"/>
+            <rect x="14" y="16" width="6" height="6" fill="#ffffff"/>
+            <rect x="30" y="16" width="6" height="6" fill="#ffffff"/>
+            <rect x="14" y="26" width="6" height="6" fill="#ffffff"/>
+            <rect x="30" y="26" width="6" height="6" fill="#ffffff"/>
+            <rect x="21" y="32" width="8" height="10" fill="#0F5F4F"/>
+          </g>
+          <text x="550" y="104" text-anchor="middle" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="20" font-weight="700">BORNA-FS</text>
+          <text x="550" y="123" text-anchor="middle" fill="#f3c6ad" font-family="Poppins, sans-serif" font-size="11.5">Your Direct Engineering and Supply Bridge</text>
+
+          <!-- 1. Thermal Sizing -->
+          <g transform="translate(320, 146)">
+            <rect x="0" y="0" width="220" height="64" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)"/>
+            <g transform="translate(14, 14)" stroke="#C75A1D" stroke-width="2.5" fill="none">
+              <polygon points="2,32 32,32 2,2"/>
+              <line x1="24" y1="6" x2="24" y2="22"/>
+              <circle cx="24" cy="25" r="4" fill="#C75A1D"/>
+            </g>
+            <text x="58" y="30" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="12.5" font-weight="700">Thermal Sizing</text>
+            <text x="58" y="47" fill="#d9ece8" font-family="Poppins, sans-serif" font-size="10.5">and Heat Load Study</text>
+          </g>
+
+          <!-- 2. Authorized Distribution & Customs -->
+          <g transform="translate(560, 146)">
+            <rect x="0" y="0" width="220" height="64" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)"/>
+            <g transform="translate(14, 14)" stroke="#C75A1D" stroke-width="2.3" fill="none">
+              <circle cx="18" cy="18" r="15"/>
+              <ellipse cx="18" cy="18" rx="7" ry="15"/>
+              <line x1="3" y1="18" x2="33" y2="18"/>
+            </g>
+            <text x="58" y="29" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="12" font-weight="700">Authorized Distribution</text>
+            <text x="58" y="46" fill="#d9ece8" font-family="Poppins, sans-serif" font-size="10.5">and Customs Logistics</text>
+          </g>
+
+          <!-- 3. Installation & Commissioning -->
+          <g transform="translate(320, 224)">
+            <rect x="0" y="0" width="220" height="64" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)"/>
+            <g transform="translate(14, 14)" stroke="#C75A1D" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <path d="M26 6a8 8 0 0 0-10 10L6 26a3 3 0 0 0 4 4l10-10a8 8 0 0 0 10-10l-4 4-4-4 4-4z"/>
+            </g>
+            <text x="58" y="30" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="12.5" font-weight="700">Installation</text>
+            <text x="58" y="47" fill="#d9ece8" font-family="Poppins, sans-serif" font-size="10.5">and Commissioning</text>
+          </g>
+
+          <!-- 4. Warranty & After-Sales -->
+          <g transform="translate(560, 224)">
+            <rect x="0" y="0" width="220" height="64" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)"/>
+            <g transform="translate(14, 14)" stroke="#C75A1D" stroke-width="2.5" fill="none" stroke-linejoin="round">
+              <path d="M18 3L5 8v9c0 8.5 5.5 16 13 18 7.5-2 13-9.5 13-18V8L18 3z"/>
+              <polyline points="12,18 16,22 24,14" stroke="#ffffff"/>
+            </g>
+            <text x="58" y="30" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="12.5" font-weight="700">Warranty</text>
+            <text x="58" y="47" fill="#d9ece8" font-family="Poppins, sans-serif" font-size="10.5">and After-Sales Service</text>
+          </g>
+
+          <!-- LIAISON DROITE : FLÈCHE DOUBLE SENS + CHAÎNE -->
+          <g stroke="#C75A1D" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="818" y1="170" x2="932" y2="170"/>
+            <polyline points="832,158 816,170 832,182"/>
+            <polyline points="918,158 934,170 918,182"/>
+            <rect x="845" y="159" width="34" height="22" rx="11" fill="#0F5F4F" stroke="#ffffff" stroke-width="2.5"/>
+            <rect x="870" y="159" width="34" height="22" rx="11" fill="#0F5F4F" stroke="#C75A1D" stroke-width="2.5"/>
+          </g>
+
+          <!-- ÉTAPE 3 : CLIENTS & ESPACES CHAUFFÉS (DROITE) -->
+          <rect x="940" y="105" width="150" height="130" rx="14" fill="#f4f6f6" stroke="#0F5F4F" stroke-width="2.5"/>
+          <text x="1015" y="152" text-anchor="middle" fill="#0F5F4F" font-family="Montserrat, sans-serif" font-size="14" font-weight="700">END CLIENTS</text>
+          <text x="1015" y="174" text-anchor="middle" fill="#C75A1D" font-family="Montserrat, sans-serif" font-size="12.5" font-weight="700">Homes and Pools</text>
+          <text x="1015" y="196" text-anchor="middle" fill="#555" font-family="Poppins, sans-serif" font-size="11">Heating and Hot Water</text>
+        </svg>
+    </div>
+</section>
+
+<!-- PRODUITS FRISQUET -->
 <section class="products">
     <h2 class="section-title">Frisquet Heating Systems — Authorized Distribution</h2>
     <p class="section-intro">
@@ -338,173 +449,3 @@
     </div>
 
     <div class="partner-actions">
-        <a href="contact.html" class="btn-primary-borna">Request a Technical Study / Quote</a>
-        <a href="https://frisquet.com" target="_blank" rel="noopener noreferrer" class="btn-frisquet-link">
-            Visit Official Frisquet Website ↗
-        </a>
-    </div>
-</section>
-
-<section class="expertise">
-    <h2 class="section-title">Engineering &amp; Implementation</h2>
-
-    <div class="cards-grid">
-        <div class="service-card border-green">
-            <h3>Thermal Engineering</h3>
-            <p>Accurate heat load calculation and system sizing.</p>
-        </div>
-
-        <div class="service-card border-blue">
-            <h3>Equipment Selection</h3>
-            <p>Choosing the right Frisquet system based on project needs.</p>
-        </div>
-
-        <div class="service-card border-orange">
-            <h3>Installation</h3>
-            <p>Professional installation and system integration.</p>
-        </div>
-
-        <div class="service-card border-purple">
-            <h3>After-Sales Service</h3>
-            <p>Maintenance, monitoring and long-term support.</p>
-        </div>
-    </div>
-</section>
-
-<section class="projects-section">
-    <h2 class="section-title">Completed Projects by Borna-FS</h2>
-    <p class="section-intro">
-        Examples of thermal installations, sizing, and system integrations carried out by our engineering team (click any photo to enlarge).
-    </p>
-
-    <div class="projects-carousel" id="projectsCarousel">
-        <button class="carousel-btn prev" onclick="moveProjectSlide(-1)" aria-label="Previous">&#10094;</button>
-
-        <div class="carousel-viewport">
-            <div class="carousel-track" id="projectTrack">
-                <div class="carousel-slide" onclick="openLightbox('images/instal1.jpg')"><img src="images/instal1.jpg" alt="Installation project 1"></div>
-                <div class="carousel-slide" onclick="openLightbox('images/instal2.jpg')"><img src="images/instal2.jpg" alt="Installation project 2"></div>
-                <div class="carousel-slide" onclick="openLightbox('images/instal3.jpg')"><img src="images/instal3.jpg" alt="Installation project 3"></div>
-                <div class="carousel-slide" onclick="openLightbox('images/instal4.jpg')"><img src="images/instal4.jpg" alt="Installation project 4"></div>
-                <div class="carousel-slide" onclick="openLightbox('images/instal5.jpg')"><img src="images/instal5.jpg" alt="Installation project 5"></div>
-                <div class="carousel-slide" onclick="openLightbox('images/instal6.jpg')"><img src="images/instal6.jpg" alt="Installation project 6"></div>
-                <div class="carousel-slide" onclick="openLightbox('images/instal7.jpg')"><img src="images/instal7.jpg" alt="Installation project 7"></div>
-            </div>
-        </div>
-
-        <button class="carousel-btn next" onclick="moveProjectSlide(1)" aria-label="Next">&#10095;</button>
-    </div>
-
-    <div class="carousel-dots" id="projectDots"></div>
-</section>
-
-<div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
-    <img id="lightboxImg" src="" alt="Enlarged installation view">
-</div>
-
-<footer>
-    <div>© 2025 Borna-FS — Engineering &amp; Energy Systems</div>
-    <p class="legal-note">
-        Borna-FS operates as an authorized distributor of Frisquet equipment and provides independent thermal engineering and installation services.
-        Frisquet® and associated product names and visuals are registered trademarks of Frisquet S.A.
-    </p>
-</footer>
-
-<script>
-function toggleMenu() {
-    document.getElementById("menu").classList.toggle("active");
-}
-
-function openLightbox(src) {
-    document.getElementById("lightboxImg").src = src;
-    document.getElementById("lightboxModal").classList.add("open");
-}
-
-function closeLightbox() {
-    document.getElementById("lightboxModal").classList.remove("open");
-}
-
-(function () {
-    const track = document.getElementById("projectTrack");
-    const dotsContainer = document.getElementById("projectDots");
-    const carousel = document.getElementById("projectsCarousel");
-    if (!track || !dotsContainer) return;
-
-    const slides = track.querySelectorAll(".carousel-slide");
-    let currentIndex = 0;
-    let autoTimer;
-
-    function getVisibleCount() {
-        if (window.innerWidth <= 768) return 1;
-        if (window.innerWidth <= 1024) return 2;
-        return 4;
-    }
-
-    function getMaxIndex() {
-        return Math.max(0, slides.length - getVisibleCount());
-    }
-
-    function renderDots() {
-        dotsContainer.innerHTML = "";
-        const maxIdx = getMaxIndex();
-        for (let i = 0; i <= maxIdx; i++) {
-            const dot = document.createElement("button");
-            dot.className = "carousel-dot" + (i === currentIndex ? " active" : "");
-            dot.setAttribute("aria-label", "Slide " + (i + 1));
-            dot.onclick = function () {
-                currentIndex = i;
-                updateCarousel();
-                resetAutoPlay();
-            };
-            dotsContainer.appendChild(dot);
-        }
-    }
-
-    function updateCarousel() {
-        const maxIdx = getMaxIndex();
-        if (currentIndex > maxIdx) currentIndex = 0;
-        if (currentIndex < 0) currentIndex = maxIdx;
-
-        const slideWidth = slides[0].getBoundingClientRect().width;
-        const gap = 20;
-        track.style.transform = "translateX(-" + (currentIndex * (slideWidth + gap)) + "px)";
-
-        const dots = dotsContainer.querySelectorAll(".carousel-dot");
-        dots.forEach(function (d, idx) {
-            d.classList.toggle("active", idx === currentIndex);
-        });
-    }
-
-    window.moveProjectSlide = function (step) {
-        currentIndex += step;
-        updateCarousel();
-        resetAutoPlay();
-    };
-
-    function startAutoPlay() {
-        autoTimer = setInterval(function () {
-            currentIndex++;
-            updateCarousel();
-        }, 4000);
-    }
-
-    function resetAutoPlay() {
-        clearInterval(autoTimer);
-        startAutoPlay();
-    }
-
-    carousel.addEventListener("mouseenter", function () { clearInterval(autoTimer); });
-    carousel.addEventListener("mouseleave", startAutoPlay);
-    window.addEventListener("resize", function () {
-        renderDots();
-        updateCarousel();
-    });
-
-    renderDots();
-    updateCarousel();
-    startAutoPlay();
-})();
-</script>
-
-</body>
