@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- POLICES GOOGLE FONTS (Montserrat, Playfair Display, Poppins) -->
 <link href="https://googleapis.com" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,79 +8,21 @@
 <link rel="stylesheet" href="css/style.css">
 
 <style>
-/* ===== 1. BANNIÈRE DU HAUT (HERO FRISQUET) ===== */
+/* ===== 1. BANNIÈRE VIDÉO DU HAUT (HERO FRISQUET1-BG.PNG.MP4) ===== */
 .hero-services {
     position: relative;
     width: 100%;
     aspect-ratio: 1000 / 354;
     max-height: 620px;
-    min-height: 360px;
-    background: url('images/frisquet1-bg.png.mp4') no-repeat center center;
-    background-size: 100% 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 5%;
-    color: white;
+    background: #0F5F4F;
     overflow: hidden;
+    padding: 0;
 }
-.hero-services::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.28);
-    pointer-events: none;
-}
-.hero-left {
-    position: absolute;
-    top: 48%;
-    left: 7%;
-    transform: translateY(-50%);
-    z-index: 2;
-    max-width: 360px;
-}
-.hero-right {
-    position: absolute;
-    top: 48%;
-    left: 36%;
-    transform: translateY(-50%);
-    z-index: 2;
-    max-width: 380px;
-    text-align: left;
-}
-.partner-tag {
-    display: inline-block;
-    background: #C75A1D;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    padding: 5px 14px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-}
-.hero-left h2, .hero-right h2 {
-    font-size: clamp(22px, 2.2vw, 32px);
-    font-weight: 600;
-    margin: 0 0 12px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
-}
-.hero-left li, .hero-right p {
-    font-size: clamp(14px, 1.2vw, 17px);
-    text-shadow: 0 1px 6px rgba(0,0,0,0.5);
-}
-.hero-left ul { list-style: none; padding: 0; margin: 0; }
-.hero-left li { margin-bottom: 10px; position: relative; padding-left: 24px; }
-.hero-left li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 7px;
-    width: 10px;
-    height: 10px;
-    background: #C75A1D;
-    border-radius: 50%;
+.hero-services video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 /* ===== 2. TITRES & TEXTES DE SECTIONS ===== */
@@ -115,7 +56,6 @@
 .products { padding: 75px 20px; background: #f8f9fa; text-align: center; }
 .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; margin: auto; }
 
-/* Cadre blanc des produits */
 .product-card {
     background: white;
     padding: 15px 20px;
@@ -126,7 +66,6 @@
     margin: auto;
     border-top: 4px solid #0F5F4F;
 }
-/* Titre et paragraphe remontés au-dessus de la chaudière */
 .product-card h3 {
     margin: 4px 0 6px;
     font-size: 20px;
@@ -137,7 +76,6 @@
     line-height: 1.40;
     margin: 0 0 6px;
 }
-/* Conteneur image produit (400px de haut) */
 .product-image {
     height: 400px;
     display: flex;
@@ -146,7 +84,6 @@
     margin-top: 5px;
     overflow: hidden;
 }
-/* Zoom et position verticale de la chaudière / PAC */
 .product-image img {
     width: 100%;
     height: 100%;
@@ -166,27 +103,28 @@
 .expertise { padding: 75px 20px; background: #fff; text-align: center; }
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; max-width: 1200px; margin: 40px auto 0; }
 
-/* ===== 6. SLIDER DES 7 INSTALLATIONS (SANS BANDES BLANCHES, PLEINE LARGEUR) ===== */
+/* ===== 6. SLIDER DES 7 INSTALLATIONS (4 PAR LIGNE, GAP 5PX) ===== */
 .projects-section {
-    padding: 60px 10px; /* Marges réduites pour utiliser toute la largeur de l'écran */
+    padding: 60px 10px;
     background: #f8f9fa;
     text-align: center;
 }
 .projects-carousel {
     position: relative;
-    max-width: 100%; /* Prend 100% de la largeur disponible */
+    max-width: 100%;
     width: 100%;
-    padding: 0 48px; /* Espace réservé pour les flèches gauche et droite */
+    padding: 0 48px;
     box-sizing: border-box;
 }
 .carousel-viewport { overflow: hidden; width: 100%; border-radius: 12px; }
 .carousel-track {
     display: flex;
-    align-items: stretch; /* Centre verticalement les photos si l'une est légèrement plus haute */
+    align-items: stretch;
     gap: 5px;
-    transition: transform 0.45s ease-in-out;}
+    transition: transform 0.45s ease-in-out;
+}
 .carousel-slide {
-    flex: 0 0 calc((100% - 30px) /4); /* 3 photos par ligne sur PC (mets / 4 si tu préfères 4) */
+    flex: 0 0 calc((100% - 15px) / 4);
     background: #ffffff;
     padding: 0;
     border-radius: 10px;
@@ -195,13 +133,11 @@
     box-sizing: border-box;
     cursor: pointer;
 }
-.carousel-slide:hover {
-    transform: translateY(-4px);
-}
+.carousel-slide:hover { transform: translateY(-4px); }
 .carousel-slide img {
     width: 100%;
-    height: auto;       /* 🔧 Garde la hauteur naturelle de la photo : 100% visible, 0% coupé ! */
-    max-height: 450px;  /* Évite qu'une photo très verticale ne devienne trop haute */
+    height: auto;
+    max-height: 450px;
     object-fit: contain;
     border-radius: 8px;
     display: block;
@@ -230,7 +166,7 @@
     max-width: 92vw;
     max-height: 88vh;
     border-radius: 10px;
-    object-fit: contain; /* Affiche la photo complète sans rien couper au clic */
+    object-fit: contain;
 }
 .lightbox-close {
     position: absolute;
@@ -247,20 +183,13 @@
 /* ===== 8. MENTION LÉGALE & ADAPTATION TABLETTE / MOBILE ===== */
 .legal-note { max-width: 900px; margin: 10px auto 0; font-size: 12px; color: #666; padding: 0 20px; }
 
-/* Tablette : 2 images côte à côte */
 @media (max-width: 1024px) {
-    .carousel-slide { flex: 0 0 calc((100% - 20px) / 2); }
+    .carousel-slide { flex: 0 0 calc((100% - 5px) / 2); }
 }
 
-/* Mobile : 1 image pleine largeur */
 @media screen and (max-width: 768px) {
     .products-grid { grid-template-columns: 1fr; }
-    .hero-services { height: auto !important; min-height: 0 !important; aspect-ratio: 1000 / 354; padding: 0; }
-    .hero-services .hero-left { top: 12%; left: 4%; width: 40%; transform: none; text-align: left; }
-    .hero-services .hero-right { top: 10%; right: 4%; left: auto; width: 42%; transform: none; text-align: right; }
-    .partner-tag { font-size: 7px; padding: 2px 6px; }
-    .hero-services h2 { font-size: clamp(11px, 3.2vw, 14px); }
-    .hero-services li, .hero-services p { font-size: clamp(8px, 2.4vw, 11px); }
+    .hero-services { aspect-ratio: 1000 / 354; max-height: none; }
     .projects-carousel { padding: 0 36px; }
     .carousel-slide { flex: 0 0 100%; }
     .carousel-slide img { height: 290px; }
@@ -268,7 +197,6 @@
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -288,22 +216,11 @@
     </div>
 </nav>
 
+<!-- BANNIÈRE VIDÉO (FRISQUET1-BG.PNG.MP4) -->
 <section class="hero-services">
-    <div class="hero-left">
-        <h2>Borna-FS</h2>
-        <ul>
-            <li>Authorized Frisquet Distributor</li>
-            <li>Thermal Design &amp; Sizing</li>
-            <li>Installation &amp; Commissioning</li>
-        </ul>
-    </div>
-
-    <div class="hero-right">
-        <span class="partner-tag">Authorized Distributor</span>
-        <h2>Frisquet Systems</h2>
-        <p>Gas Boilers &amp; Heat Pumps</p>
-        <p class="hero-sub">Official distribution &amp; engineering integration</p>
-    </div>
+    <video autoplay loop muted playsinline>
+        <source src="images/frisquet1-bg.png.mp4" type="video/mp4">
+    </video>
 </section>
 
 <section class="products">
@@ -378,7 +295,7 @@
     </p>
 
     <div class="projects-carousel" id="projectsCarousel">
-        <button class="carousel-btn prev" onclick="moveProjectSlide(-1)" aria-label="Previous">&#10094;</button>
+        <button class="carousel-btn prev" onclick="moveProjectSlide(-1)" aria-label="Previous">❮</button>
 
         <div class="carousel-viewport">
             <div class="carousel-track" id="projectTrack">
@@ -392,7 +309,7 @@
             </div>
         </div>
 
-        <button class="carousel-btn next" onclick="moveProjectSlide(1)" aria-label="Next">&#10095;</button>
+        <button class="carousel-btn next" onclick="moveProjectSlide(1)" aria-label="Next">❯</button>
     </div>
 
     <div class="carousel-dots" id="projectDots"></div>
@@ -467,7 +384,7 @@ function closeLightbox() {
         if (currentIndex < 0) currentIndex = maxIdx;
 
         const slideWidth = slides[0].getBoundingClientRect().width;
-        const gap = 20;
+        const gap = 5;
         track.style.transform = "translateX(-" + (currentIndex * (slideWidth + gap)) + "px)";
 
         const dots = dotsContainer.querySelectorAll(".carousel-dot");
@@ -508,3 +425,4 @@ function closeLightbox() {
 </script>
 
 </body>
+</html>
