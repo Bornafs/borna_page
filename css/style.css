@@ -890,3 +890,18 @@ footer {
         padding: 10px 0;        /* Réduit la marge intérieure haut/bas autour de l'image */
     }
 }
+/* HEAT PUMP — RESPONSIVE IMAGE */
+
+.slide-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.slide-picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
