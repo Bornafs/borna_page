@@ -1039,7 +1039,17 @@ footer {
     }
 }
 
-/* TRAINING VIDEO — CORE ACTIVITIES */
+/* TRAINING VIDEO & HAUTEUR SLIDER CORE ACTIVITIES */
+.activities-section .slider {
+    max-width: 1200px; /* Utilise toute la largeur sur grand écran */
+}
+
+/* Augmente la hauteur du slider uniquement sur grand écran (Desktop) */
+@media (min-width: 1200px) {
+    .activities-section .slider {
+        height: 460px !important; /* 🔧 Ajuste entre 440px et 520px selon ton écran */
+    }
+}
 
 .slider .slide video.training-slide-video {
     display: block;
@@ -1047,12 +1057,6 @@ footer {
     height: 100%;
     object-fit: contain;
     object-position: center;
-    padding: 10px 0;
+    padding: 0; /* Supprime la marge interne pour que la vidéo soit plus grande */
     box-sizing: border-box;
-}
-
-@media (max-width: 768px) {
-    .slider .slide video.training-slide-video {
-        padding: 0;
-    }
 }
