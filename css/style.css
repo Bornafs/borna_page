@@ -959,3 +959,82 @@ footer {
         padding: 0;
     }
 }
+
+
+/* ==========================================
+   BORNA-FS — RESPONSIVE CORE ACTIVITIES MEDIA
+   Desktop / Laptop / Mobile
+========================================== */
+
+/* SLIDE CONTAINER */
+.slider .slide-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* IMAGE, VIDEO AND PICTURE CONTAINERS */
+.slider .slide-link > img,
+.slider .slide-link > video,
+.slider .slide-link > picture {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* DIRECT IMAGES AND VIDEOS */
+.slider .slide-link > img,
+.slider .slide-link > video {
+    padding: clamp(18px, 2vw, 34px);
+
+    object-fit: contain;
+    object-position: center center;
+
+    transform: none !important;
+}
+
+/* RESPONSIVE PICTURE ELEMENT */
+.slider .slide-link > picture {
+    padding: clamp(18px, 2vw, 34px);
+}
+
+/* IMAGE INSIDE PICTURE */
+.slider .slide-link > picture img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    object-fit: contain;
+    object-position: center center;
+
+    transform: none !important;
+}
+
+/* KEEP TITLE ABOVE MEDIA */
+.slider .slide-content {
+    z-index: 10;
+}
+
+/* MOBILE */
+@media screen and (max-width: 768px) {
+
+    .slider .slide-link > img,
+    .slider .slide-link > video,
+    .slider .slide-link > picture {
+        padding: 8px;
+    }
+}
