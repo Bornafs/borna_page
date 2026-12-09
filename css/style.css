@@ -1039,15 +1039,25 @@ footer {
     }
 }
 
-/* 1. CENTRAGE PARFAIT DE LA VIDÉO TRAINING (LAPTOP & DESKTOP) */
+/*1. SLIDE 4 (TRAINING) — PROPORTIONS 100% NATURELLES SANS ÉTIREMENT */
 .slider .slide a.slide-link {
     display: flex;
-    align-items: center;     /* Centre verticalement au milieu du cadre */
-    justify-content: center; /* Centre horizontalement */
+    align-items: center;
+    justify-content: center;
     width: 100%;
     height: 100%;
+    background-color: #ffffff; /* 🔧 Mets ici la couleur de fond exacte de ta diapositive PowerPoint */
 }
 
+.slider .slide video.training-slide-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important; /* Supprime tout étirement : icônes et textes 100 % nets */
+    object-position: center;
+    padding: 0;
+    box-sizing: border-box;
+}
 /* VIDÉO TRAINING — REMPLIT 100% DU CADRE SANS ESPACES VIDES NI COUPURE */
 .slider .slide video.training-slide-video {
     display: block;
