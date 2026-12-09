@@ -1039,25 +1039,26 @@ footer {
     }
 }
 
-/*1. SLIDE 4 (TRAINING) — PROPORTIONS 100% NATURELLES SANS ÉTIREMENT */
+/*1. /* SLIDE 4 (TRAINING) — PROPORTIONS NATURELLES SUR LAPTOP & DESKTOP */
 .slider .slide a.slide-link {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
     height: 100%;
-    background-color: #ffffff; /* 🔧 Mets ici la couleur de fond exacte de ta diapositive PowerPoint */
+    background-color: #ffffff; /* Même couleur de fond que votre diapositive PowerPoint */
 }
 
 .slider .slide video.training-slide-video {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain !important; /* Supprime tout étirement : icônes et textes 100 % nets */
+    object-fit: contain !important; /* Supprime tout étirement sur laptop */
     object-position: center;
     padding: 0;
     box-sizing: border-box;
 }
+
 /* VIDÉO TRAINING — REMPLIT 100% DU CADRE SANS ESPACES VIDES NI COUPURE */
 .slider .slide video.training-slide-video {
     display: block;
