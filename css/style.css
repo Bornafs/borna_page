@@ -1060,7 +1060,7 @@ footer {
 /* 2. ABAISSER LA VIDÉO DE FOND UNIQUEMENT SUR GRAND ÉCRAN DESKTOP */
 @media (min-width: 1441px) {
     .main-content video.main-bg-video.desktop-video {
-        object-position: center 65% !important; /* 🔧 50% = centre | 65% ou 75% = descend la vidéo vers le bas */
+        object-position: center 65% !important; /* 🔧 45% = centre | 65% ou 75% = descend la vidéo vers le bas */
         /* OU si la vidéo est positionnée avec top/margin : */
         margin-top: 25px; /* 🔧 Ajuste en px (ex: 20px, 35px) pour la descendre à la hauteur exacte voulue */
     }
