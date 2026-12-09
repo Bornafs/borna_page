@@ -1077,3 +1077,23 @@ footer {
         object-position: center 78% !important; /* 🔧 35% ou 20% = monte la vidéo vers le haut | 65% = descend vers le bas */
     }
 }
+/* SLIDE 4 (TRAINING) — TAILLE ÉQUILIBRÉE ET 100 % VISIBLE SUR LAPTOP */
+.slider .slide a.slide-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: #ffffff !important;
+}
+
+.slider .slide video.training-slide-video {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 360px !important; /* 🔧 Empêche la vidéo de devenir géante sur laptop (ajuste entre 320px et 380px) */
+    object-fit: contain !important;
+    object-position: center center !important;
+    margin: auto !important;
+    padding: 0 !important;
+}
