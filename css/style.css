@@ -1109,6 +1109,7 @@ footer {
         height: 100% !important;
         object-fit: contain !important; /* Garde toute la vidéo nette et bien cadrée sous le titre */
         object-position: center center !important;
+        transform: scale(1.12) !important; /* 🔧 Grossit légèrement la vidéo de +12 % (ajuste à 1.08 ou 1.15) */
         margin: 0 auto !important;
     }
 }
