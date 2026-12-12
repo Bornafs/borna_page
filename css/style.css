@@ -1099,8 +1099,8 @@ footer {
 
     .slider .slide video.training-slide-video.mobile-video {
         display: block !important;
-        width: 90% !important;  /* 🔧 90 % de la largeur (soit 10 % de marge propre autour) */
-        height: 90% !important; /* 🔧 90 % de la hauteur */
+        width: 95% !important;  /* 🔧 90 % de la largeur (soit 10 % de marge propre autour) */
+        height: 95% !important; /* 🔧 90 % de la hauteur */
         object-fit: contain !important; /* Garde 100 % de la vidéo visible sans rien couper */
         object-position: center center !important;
         transform: none !important;
