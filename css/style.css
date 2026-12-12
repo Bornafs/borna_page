@@ -1074,3 +1074,24 @@ footer {
         object-position: center 78% !important; /* 🔧 35% ou 20% = monte la vidéo vers le haut | 65% = descend vers le bas */
     }
 }
+
+/* GESTION DESKTOP / MOBILE POUR LA VIDÉO TRAINING (SLIDE 4) */
+.slider .slide video.training-slide-video.desktop-video {
+    display: block !important;
+}
+.slider .slide video.training-slide-video.mobile-video {
+    display: none !important;
+}
+
+@media screen and (max-width: 768px) {
+    .slider .slide video.training-slide-video.desktop-video {
+        display: none !important;
+    }
+    .slider .slide video.training-slide-video.mobile-video {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+    }
+}
+
