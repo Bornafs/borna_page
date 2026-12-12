@@ -1084,12 +1084,19 @@ footer {
 }
 
 @media screen and (max-width: 768px) {
+    /* Adapte automatiquement la hauteur du cadre mobile à la vidéo */
+    .activities-section .slider {
+        height: auto !important;
+        min-height: 260px;
+    }
+
     .slider .slide a.slide-link {
         display: flex !important;
-        align-items: center !important;     /* Centre verticalement */
-        justify-content: center !important; /* Centre horizontalement */
+        align-items: center !important;
+        justify-content: center !important;
         width: 100% !important;
         height: 100% !important;
+        padding: 10px 0 !important;
         background-color: #ffffff !important;
     }
 
@@ -1099,11 +1106,11 @@ footer {
 
     .slider .slide video.training-slide-video.mobile-video {
         display: block !important;
-        width: 95% !important;  /* 🔧 90 % de la largeur (soit 10 % de marge propre autour) */
-        height: 95% !important; /* 🔧 90 % de la hauteur */
-        object-fit: contain !important; /* Garde 100 % de la vidéo visible sans rien couper */
-        object-position: center center !important;
+        width: 95% !important;   /* 🔧 Prend 95 % de la largeur du téléphone (grand et très lisible) */
+        height: auto !important; /* 🔧 Garde sa vraie hauteur naturelle sans jamais rétrécir */
+        object-fit: contain !important;
         transform: none !important;
         margin: auto !important;
     }
 }
+
