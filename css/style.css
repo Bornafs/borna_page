@@ -1110,7 +1110,7 @@ footer {
         object-fit: contain !important; /* Garde toute la vidéo nette et bien cadrée sous le titre */
         object-position: center center !important;
         transform: scale(1) !important; /* 🔧 Grossit légèrement la vidéo de +12 % (ajuste à 1.08 ou 1.15) */
-        margin:60px auto !important;/* 🔧 Descend la vidéo de 25px (ajuste à 30px ou 35px si besoin) */
+        margin:70px auto !important;/* 🔧 Descend la vidéo de 25px (ajuste à 30px ou 35px si besoin) */
     }
 }
 
