@@ -1142,6 +1142,6 @@ footer {
 /* AGRANDIT LE CADRE SUR GRAND ÉCRAN DESKTOP POUR QUE LA VIDÉO PRENNE TOUTE LA LARGEUR */
 @media screen and (min-width: 1440px) {
     .activities-section .slider {
-        height: 580px !important; /* 🔧 Passe de ~450px à 580px : la vidéo s'élargit automatiquement (ajuste à 620px ou 650px si besoin) */
+        height: 700px !important; /* 🔧 Passe de ~450px à 580px : la vidéo s'élargit automatiquement (ajuste à 620px ou 650px si besoin) */
     }
 }
