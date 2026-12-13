@@ -1114,3 +1114,29 @@ footer {
     }
 }
 
+/* GESTION DESKTOP (VIDÉO PAC-CA.MP4) / MOBILE (IMAGE PAC-TECH-MOBILE.PNG) */
+.slider .slide video.pac-slide-video.desktop-video {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+}
+.slider .slide img.pac-slide-img.mobile-video {
+    display: none !important;
+}
+
+@media screen and (max-width: 768px) {
+    .slider .slide video.pac-slide-video.desktop-video {
+        display: none !important;
+    }
+    .slider .slide img.pac-slide-img.mobile-video {
+        display: block !important;
+        width: 100% !important;
+        height: calc(100% - 110px) !important;
+        object-fit: contain !important;
+        margin: 15px auto 0 !important;
+    }
+}
+
+
