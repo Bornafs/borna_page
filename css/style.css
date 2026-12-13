@@ -1086,7 +1086,7 @@ footer {
 @media screen and (max-width: 768px) {
     /* Augmente la hauteur de tout le cadre Core Activities sur mobile */
     .activities-section .slider {
-        height: 490px !important; /* 🔧 Ajuste entre 360px et 450px selon la hauteur voulue sur téléphone */
+        height: 510px !important; /* 🔧 Ajuste entre 360px et 450px selon la hauteur voulue sur téléphone */
     }
 
     .slider .slide a.slide-link {
@@ -1106,11 +1106,11 @@ footer {
     .slider .slide video.training-slide-video.mobile-video {
         display: block !important;
         width: 96% !important;
-        height: calc(100% - 95px) !important; /* 🔧 Réserve 95px en haut pour le titre */
+        height: calc(100% - 125px) !important; /* 🔧 Réserve 95px en haut pour le titre */
         object-fit: contain !important; /* Garde toute la vidéo nette et bien cadrée sous le titre */
         object-position: center center !important;
         transform: scale(1) !important; /* 🔧 Grossit légèrement la vidéo de +12 % (ajuste à 1.08 ou 1.15) */
-        margin:8px auto !important;
+        margin:25px auto !important;/* 🔧 Descend la vidéo de 25px (ajuste à 30px ou 35px si besoin) */
     }
 }
 
