@@ -1152,9 +1152,8 @@ footer {
 
 /* ADAPTATION MOBILE POUR LA VIDÉO COGENERATION (CHP-MOVIE.MP4) */
 @media screen and (max-width: 768px) {
-   /* Augmente la hauteur totale du cadre mobile pour agrandir la vidéo */
     .activities-section .slider {
-        height: 700px !important; /* 🔧 Passe de ~490px à 550px (ajuste à 580px si besoin) */
+        height: 550px !important; /* Une hauteur équilibrée suffit avec contain */
     }
     .slider .slide a.slide-link {
         display: flex !important;
@@ -1170,10 +1169,11 @@ footer {
     .slider .slide video.chp-slide-video {
         display: block !important;
         width: 98% !important;
-        height: calc(100% - 150px) !important; /* Garde le titre et le sous-titre libres en haut */
-        object-fit: cover!important;       /* Garde toute la vidéo visible et centrée */
+        height: calc(100% - 120px) !important;
+        object-fit: contain !important; /* 🔧 "contain" garde 100 % de la vidéo entière dans le cadre sans jamais couper ! */
         object-position: center center !important;
         margin: 10px auto 0 !important;
     }
 }
+
 
