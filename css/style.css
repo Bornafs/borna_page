@@ -1150,30 +1150,29 @@ footer {
     }
 }
 
-/* ADAPTATION MOBILE POUR LA VIDÉO COGENERATION (CHP-MOVIE.MP4) */
-@media screen and (max-width: 768px) {
-    .activities-section .slider {
-        height: 550px !important; /* Une hauteur équilibrée suffit avec contain */
-    }
-    .slider .slide a.slide-link {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        width: 100% !important;
-        height: 100% !important;
-        background-color: #ffffff !important;
-        overflow: hidden !important;
-    }
-
-    .slider .slide video.chp-slide-video {
-        display: block !important;
-        width: 98% !important;
-        height: calc(100% - 120px) !important;
-        object-fit: contain !important; /* 🔧 "contain" garde 100 % de la vidéo entière dans le cadre sans jamais couper ! */
-        object-position: center center !important;
-        margin: 10px auto 0 !important;
-    }
+/* BASCULE DESKTOP / MOBILE POUR LA VIDÉO COGENERATION (SLIDE 3) */
+.slider .slide video.chp-slide-video.desktop-video {
+    display: block !important;
+}
+.slider .slide video.chp-slide-video.mobile-video {
+    display: none !important;
 }
 
+@media screen and (max-width: 768px) {
+    .activities-section .slider {
+        height: 550px !important;
+    }
 
+    .slider .slide video.chp-slide-video.desktop-video {
+        display: none !important;
+    }
+
+    .slider .slide video.chp-slide-video.mobile-video {
+        display: block !important;
+        width: 96% !important;
+        height: calc(100% - 120px) !important; /* Garde le titre libre en haut */
+        object-fit: contain !important;       /* Garde 100 % de la vidéo mobile visible sans rien couper */
+        object-position: center center !important;
+        margin: 15px auto 0 !important;
+    }
+}
