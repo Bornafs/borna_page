@@ -1145,7 +1145,7 @@ footer {
         height: 900px !important; /* 🔧 Passe de ~450px à 580px : la vidéo s'élargit automatiquement (ajuste à 620px ou 650px si besoin) */
     }
    .slider .slide video.chp-slide-video {
-        transform: scale(1.22); /* 🔧 Augmente la largeur sur Desktop (ajuste entre 1.15 et 1.25) */
+        transform: scale(1.25); /* 🔧 Augmente la largeur sur Desktop (ajuste entre 1.15 et 1.25) */
         transform-origin: center center;
     }
 }
