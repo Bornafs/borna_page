@@ -9,13 +9,11 @@
 
 <!-- EmailJS -->
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
 <script>
 (function(){
-    emailjs.init("4N3cPWmTO2J4pLHzf"); // 🔥 Remplacer
+    emailjs.init("4N3cPWmTO2J4pLHzf");
 })();
 </script>
-
 </head>
 
 <body>
@@ -23,7 +21,7 @@
 <!-- ================= HEADER ================= -->
 <header>
     <img src="images/logo borna.png" alt="Borna-FS">
-    <p class="subtitle">Engineering • Energy Systems • Research & Innovation</p>
+    <p class="subtitle">Engineering • Energy Systems • Research &amp; Innovation</p>
 </header>
 
 <!-- ================= NAV ================= -->
@@ -31,10 +29,10 @@
     <div class="menu-toggle" onclick="toggleMenu()">☰</div>
     <div class="menu-links" id="menu">
         <a href="index.html">Home</a>
-        <a href="R&D.html">R&D</a>
+        <a href="R&D.html">R&amp;D</a>
         <a href="consulting.html">Consulting</a>
         <a href="training.html">Training</a>
-        <a href="services.html">Solutions & Applications</a>
+        <a href="services.html">Solutions &amp; Applications</a>
         <a href="contact.html">Contact</a>
     </div>
 </nav>
@@ -53,7 +51,8 @@ feel free to get in touch. We will respond promptly to your request.
 
     <div class="service-card border-green">
         <h3>Email</h3>
-        <p><strong>contact@borna-fs.com</strong></p>
+        <!-- Adresse protégée contre les robots aspirateurs -->
+        <p><strong id="safe-email"></strong></p>
     </div>
 
     <div class="service-card border-blue">
@@ -79,16 +78,31 @@ feel free to get in touch. We will respond promptly to your request.
 
 <form id="contact-form" style="max-width:700px; margin:auto; display:flex; flex-direction:column; gap:15px;">
 
-    <input type="text" name="name" placeholder="Your Name" required
+    <!-- 1. CHAMP PIÈGE INVISIBLE (HONEYPOT) POUR LES ROBOTS -->
+    <div style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
+        <label for="company_website">Website</label>
+        <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <input type="text" name="name" placeholder="Your Name" required minlength="2"
     style="padding:12px; border-radius:8px; border:1px solid #ccc;">
 
     <input type="email" name="email" placeholder="Your Email" required
     style="padding:12px; border-radius:8px; border:1px solid #ccc;">
 
-    <textarea name="message" placeholder="Your Message" rows="5" required
+    <textarea name="message" placeholder="Your Message" rows="5" required minlength="10"
     style="padding:12px; border-radius:8px; border:1px solid #ccc;"></textarea>
 
-    <button type="submit"
+    <!-- 2. VÉRIFICATION HUMAINE SIMPLE -->
+    <div style="display:flex; align-items:center; gap:12px; background:#f8f9fa; padding:10px 14px; border-radius:8px; border:1px solid #ddd;">
+        <label for="human-check" style="font-size:14px; color:#333; font-weight:600; white-space:nowrap;">
+            Security check: <span id="captcha-question"></span> =
+        </label>
+        <input type="number" id="human-check" placeholder="?" required
+        style="width:80px; padding:8px; border-radius:6px; border:1px solid #ccc; text-align:center;">
+    </div>
+
+    <button type="submit" id="submit-btn"
     style="padding:14px; background:#0F5F4F; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:600;">
         Send Message
     </button>
@@ -102,20 +116,74 @@ feel free to get in touch. We will respond promptly to your request.
     © 2025 Borna-FS
 </footer>
 
-<!-- ================= SCRIPT ================= -->
+<!-- ================= SCRIPT ANTI-SPAM & EMAILJS ================= -->
 <script>
 function toggleMenu() {
     document.getElementById("menu").classList.toggle("active");
 }
 
+// 1. Affichage protégé de l'adresse email contre les robots aspirateurs
+(function() {
+    const user = "contact";
+    const domain = "borna-fs.com";
+    document.getElementById("safe-email").textContent = user + "@" + domain;
+})();
+
+// 2. Enregistrement de l'heure d'ouverture de la page + génération du calcul aléatoire
+const pageLoadTime = Date.now();
+const num1 = Math.floor(Math.random() * 6) + 2; // entre 2 et 7
+const num2 = Math.floor(Math.random() * 5) + 1; // entre 1 et 5
+const expectedAnswer = num1 + num2;
+document.getElementById("captcha-question").textContent = num1 + " + " + num2;
+
+// 3. Contrôle anti-spam avant envoi EmailJS
 document.getElementById("contact-form").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    emailjs.sendForm("service_nedop15", "template_16zjkip", this)
+    // Test A : Si le champ piège invisible est rempli -> robot bloqué silencieusement
+    const honeypot = document.getElementById("company_website").value;
+    if (honeypot !== "") {
+        return;
+    }
+
+    // Test B : Si le formulaire est envoyé en moins de 4 secondes -> robot bloqué
+    if (Date.now() - pageLoadTime < 4000) {
+        alert("Please take a few seconds to complete the form before sending.");
+        return;
+    }
+
+    // Test C : Vérification de la réponse humaine
+    const userAnswer = parseInt(document.getElementById("human-check").value, 10);
+    if (userAnswer !== expectedAnswer) {
+        alert("Incorrect security answer. Please try again.");
+        return;
+    }
+
+    // Test D : Blocage des messages contenant des liens publicitaires ou mots-clés spam
+    const msgText = this.message.value.toLowerCase();
+    const spamPatterns = ["http://", "https://", "www.", "<a ", "[url", "seo ", "crypto", "casino", "viagra"];
+    const hasSpam = spamPatterns.some(pattern => msgText.includes(pattern));
+    if (hasSpam) {
+        alert("Links and promotional content are not allowed in the message.");
+        return;
+    }
+
+    // Envoi légitime via EmailJS
+    const btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    const form = this;
+    emailjs.sendForm("service_nedop15", "template_16zjkip", form)
         .then(function() {
             alert("Your message has been sent. We will respond within 24 hours.");
+            form.reset();
+            btn.disabled = false;
+            btn.textContent = "Send Message";
         }, function(error) {
             alert("Error: " + JSON.stringify(error));
+            btn.disabled = false;
+            btn.textContent = "Send Message";
         });
 });
 </script>
