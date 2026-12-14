@@ -1150,4 +1150,26 @@ footer {
     }
 }
 
+/* ADAPTATION MOBILE POUR LA VIDÉO COGENERATION (CHP-MOVIE.MP4) */
+@media screen and (max-width: 768px) {
+    .slider .slide a.slide-link {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        height: 100% !important;
+        background-color: #ffffff !important;
+        overflow: hidden !important;
+    }
+
+    .slider .slide video.chp-slide-video {
+        display: block !important;
+        width: 96% !important;
+        height: calc(100% - 115px) !important; /* Garde le titre et le sous-titre libres en haut */
+        object-fit: contain !important;       /* Garde toute la vidéo visible et centrée */
+        object-position: center center !important;
+        margin: 15px auto 0 !important;
+    }
+}
 
