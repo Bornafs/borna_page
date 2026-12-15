@@ -1114,15 +1114,12 @@ footer {
     }
 }
 
-/* GESTION DESKTOP (VIDÉO PAC-CA.MP4) / MOBILE (IMAGE PAC-TECH-MOBILE.PNG) */
+
+/* BASCULE DESKTOP / MOBILE POUR LE SLIDE 2 (HEAT PUMP) */
 .slider .slide video.pac-slide-video.desktop-video {
     display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    object-position: center center !important;
 }
-.slider .slide img.pac-slide-img.mobile-video {
+.slider .slide video.pac-slide-video.mobile-video {
     display: none !important;
 }
 
@@ -1130,14 +1127,16 @@ footer {
     .slider .slide video.pac-slide-video.desktop-video {
         display: none !important;
     }
-    .slider .slide img.pac-slide-img.mobile-video {
+    .slider .slide video.pac-slide-video.mobile-video {
         display: block !important;
-        width: 100% !important;
-        height: calc(100% - 110px) !important;
+        width: 96% !important;
+        height: calc(100% - 110px) !important; /* Garde le titre libre en haut */
         object-fit: contain !important;
+        object-position: center center !important;
         margin: 15px auto 0 !important;
     }
 }
+
 
 /* AGRANDIT LE CADRE SUR GRAND ÉCRAN DESKTOP POUR QUE LA VIDÉO PRENNE TOUTE LA LARGEUR */
 @media screen and (min-width: 1440px) {
