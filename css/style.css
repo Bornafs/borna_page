@@ -1192,7 +1192,9 @@ footer {
 @media screen and (min-width: 769px) and (max-width: 1600px) {
    /* Augmente la hauteur du cadre sur Laptop -> l'image grandit automatiquement en largeur et hauteur */
     .activities-section .slider {
-        height: 650px !important; /* 🔧 Augmentez ce chiffre (ex: 600px, 650px, 700px) jusqu'à ce que l'image remplisse toute la largeur */
+        width: 100% !important;
+        max-width: 100% !important; /* Supprime toute limite de largeur sur les côtés */
+        height: 700px !important; /* 🔧 Augmentez ce chiffre (ex: 600px, 650px, 700px) jusqu'à ce que l'image remplisse toute la largeur */
     }
 
     .slider .slide a.slide-link {
