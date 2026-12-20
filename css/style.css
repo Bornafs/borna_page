@@ -1208,3 +1208,20 @@ footer {
     }
 }
 
+/* SLIDE 5 (THERMAL SYSTEM INTEGRATION) */
+/* Grand écran Desktop (≥ 1440px) : remplit tout le cadre */
+.slider .slide img.integration-slide-img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+}
+
+/* Laptop (769px à 1439px) : affiche 100 % de l'image entière sans rien couper */
+@media screen and (min-width: 769px) and (max-width: 1439px) {
+    .slider .slide img.integration-slide-img {
+        object-fit: contain !important;
+        background-color: #ffffff;
+    }
+}
