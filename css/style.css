@@ -1177,8 +1177,7 @@ footer {
 }
 
 
-
-/* 1. TRÈS GRAND ÉCRAN DESKTOP (> 1600px) — REMPLIT TOUT LE CADRE */
+/* 1. TRÈS GRAND ÉCRAN DESKTOP (> 1600px) — INCHANGÉ */
 @media screen and (min-width: 1601px) {
     .slider .slide img.integration-slide-img {
         display: block !important;
@@ -1189,28 +1188,27 @@ footer {
     }
 }
 
-/2.* SLIDE 5 : COVER COMPLET SUR DESKTOP ET LAPTOP */
-@media screen and (min-width: 769px) {
+/* 2. LAPTOP (769px à 1600px) — COVER COMPLET DU CADRE */
+@media screen and (min-width: 769px) and (max-width: 1600px) {
     .slider .slide img.integration-slide-img {
         display: block !important;
         width: 100% !important;
         height: 100% !important;
         object-fit: cover !important;
-        object-position: center center !important;
+        object-position: center center !important; /* 🔧 Mets "right center" si le côté droit est un peu coupé sur laptop */
         margin: 0 !important;
         padding: 0 !important;
     }
 }
 
-
-
-/* 3. MOBILE (≤ 768px) — IMAGE MOBILE 100 % ENTIÈRE SOUS LE TITRE */
+/* 3. MOBILE (≤ 768px) — INCHANGÉ */
 @media screen and (max-width: 768px) {
     .slider .slide img.integration-slide-img {
         width: 92% !important;
-        height: calc(100% - 115px) !important; /* Réserve l'espace du titre sur mobile */
-        object-fit: contain !important;        /* Affiche integration-mobile.png en entier sans coupure */
+        height: calc(100% - 115px) !important;
+        object-fit: contain !important;
         object-position: center bottom !important;
         margin: 15px auto 0 !important;
     }
 }
+
