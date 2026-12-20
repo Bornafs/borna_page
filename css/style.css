@@ -1188,18 +1188,23 @@ footer {
     }
 }
 
-/* 2. LAPTOP (769px à 1600px) — COVER COMPLET DU CADRE */
+/* 2. LAPTOP (769px à 1600px) — 100 % ENTIÈRE SANS AUCUNE COUPURE */
 @media screen and (min-width: 769px) and (max-width: 1600px) {
+    .slider .slide a.slide-link {
+        background-color: #ffffff !important;
+    }
+
     .slider .slide img.integration-slide-img {
         display: block !important;
         width: 100% !important;
         height: 100% !important;
-        object-fit: cover !important;
-        object-position: center center !important; /* 🔧 Mets "right center" si le côté droit est un peu coupé sur laptop */
+        object-fit: contain !important;       /* Affiche 100 % de l'image entière, zéro coupure */
+        object-position: center center !important;
         margin: 0 !important;
         padding: 0 !important;
     }
 }
+
 
 /* 3. MOBILE (≤ 768px) — INCHANGÉ */
 @media screen and (max-width: 768px) {
