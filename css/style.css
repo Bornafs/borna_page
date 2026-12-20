@@ -1191,9 +1191,12 @@ footer {
 
 /* 2. LAPTOP & ÉCRANS STANDARDS (769px à 1600px) — 100 % ENTIÈRE SANS COUPURE */
 @media screen and (min-width: 769px) and (max-width: 1600px) {
+   .activities-section .slider {
+        height: 560px !important; /* 🔧 Ajuste entre 520px et 650px pour agrandir ou réduire l'image sur laptop */
+    }
     .slider .slide img.integration-slide-img {
         display: block !important;
-        width: 96% !important;
+        width: 100% !important;
         height: calc(100% - 65px) !important; /* Dégage le titre en haut */
         object-fit: contain !important;       /* Affiche 100 % de l'image entière, zéro coupure */
         object-position: center center !important;
