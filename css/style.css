@@ -1175,3 +1175,22 @@ footer {
         margin: 35px auto 0 !important;
     }
 }
+
+/* SLIDE 5 (THERMAL SYSTEM INTEGRATION) */
+.slider .slide img.integration-slide-img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+}
+
+@media screen and (max-width: 768px) {
+    .slider .slide img.integration-slide-img {
+        width: 96% !important;
+        height: calc(100% - 115px) !important; /* Garde le titre et le sous-titre libres en haut sur mobile */
+        object-fit: contain !important;
+        margin: 15px auto 0 !important;
+    }
+}
+
