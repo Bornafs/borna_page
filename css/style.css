@@ -1190,6 +1190,11 @@ footer {
 
 /* 2. LAPTOP (769px à 1600px) — 100 % ENTIÈRE SANS AUCUNE COUPURE */
 @media screen and (min-width: 769px) and (max-width: 1600px) {
+   /* Augmente la hauteur du cadre sur Laptop -> l'image grandit automatiquement en largeur et hauteur */
+    .activities-section .slider {
+        height: 650px !important; /* 🔧 Augmentez ce chiffre (ex: 600px, 650px, 700px) jusqu'à ce que l'image remplisse toute la largeur */
+    }
+
     .slider .slide a.slide-link {
         background-color: #ffffff !important;
     }
