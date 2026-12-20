@@ -1201,7 +1201,7 @@ footer {
 /* 3. MOBILE (≤ 768px) — IMAGE MOBILE 100 % ENTIÈRE SOUS LE TITRE */
 @media screen and (max-width: 768px) {
     .slider .slide img.integration-slide-img {
-        width: 96% !important;
+        width: 92% !important;
         height: calc(100% - 115px) !important; /* Réserve l'espace du titre sur mobile */
         object-fit: contain !important;        /* Affiche integration-mobile.png en entier sans coupure */
         object-position: center bottom !important;
