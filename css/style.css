@@ -1178,20 +1178,7 @@ footer {
 
 
 
-/* SLIDE 5 (THERMAL SYSTEM INTEGRATION) — COUVERTURE COMPLÈTE DU CADRE */
-.slider .slide img.integration-slide-img {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important; /* Couvre 100 % du cadre sans bandes blanches */
-    object-position: center center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-
-/* SLIDE 5 (THERMAL SYSTEM INTEGRATION) */
-/* Grand écran Desktop (≥ 1440px) : remplit tout le cadre */
+/* 1. GRAND ÉCRAN DESKTOP (≥ 1440px) — INCHANGÉ */
 .slider .slide img.integration-slide-img {
     display: block !important;
     width: 100% !important;
@@ -1200,28 +1187,24 @@ footer {
     object-position: center center !important;
 }
 
-/* Laptop (769px à 1439px) : affiche 100 % de l'image entière sans rien couper */
+/* 2. LAPTOP (769px à 1439px) — IMAGE 100 % ENTIÈRE ET CENTRÉE SOUS LE TITRE */
 @media screen and (min-width: 769px) and (max-width: 1439px) {
     .slider .slide img.integration-slide-img {
-        object-fit: contain !important;
-        background-color: #ffffff;
+        width: 96% !important;
+        height: calc(100% - 60px) !important; /* Réserve 60px en haut pour le titre */
+        object-fit: contain !important;       /* Garde 100 % de l'image sans rien couper */
+        object-position: center center !important;
+        margin: 52px auto 0 !important;
     }
 }
 
-/* SLIDE 5 (THERMAL SYSTEM INTEGRATION) */
-/* Grand écran Desktop (≥ 1440px) : remplit tout le cadre */
-.slider .slide img.integration-slide-img {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-}
-
-/* Laptop (769px à 1439px) : affiche 100 % de l'image entière sans rien couper */
-@media screen and (min-width: 769px) and (max-width: 1439px) {
+/* 3. MOBILE (≤ 768px) — IMAGE MOBILE 100 % ENTIÈRE SOUS LE TITRE */
+@media screen and (max-width: 768px) {
     .slider .slide img.integration-slide-img {
-        object-fit: contain !important;
-        background-color: #ffffff;
+        width: 96% !important;
+        height: calc(100% - 115px) !important; /* Réserve l'espace du titre sur mobile */
+        object-fit: contain !important;        /* Affiche integration-mobile.png en entier sans coupure */
+        object-position: center bottom !important;
+        margin: 15px auto 0 !important;
     }
 }
